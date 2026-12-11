@@ -18,6 +18,7 @@ import {
   WORK_INDEX_QUERY,
 } from "@/lib/sanity/queries";
 import { BEAZIFY_CATALOG } from "./beazify-catalog";
+import { BEAZIFY_IMAGE } from "./beazify-images";
 import * as demo from "./demo";
 import {
   portfolioCaseStudy,
@@ -495,10 +496,10 @@ export async function getBeazifyProducts(): Promise<BeazifyProduct[]> {
       unit: p.unit ?? undefined,
       turnaround: p.turnaround ?? undefined,
       featured: Boolean(p.featured),
-      image: p.image?.asset ? img(p.image as SImg) : undefined,
+      image: p.image?.asset ? img(p.image as SImg) : BEAZIFY_IMAGE[p.slug ?? ""],
     }));
   // Real catalog data, safe in production.
-  return BEAZIFY_CATALOG;
+  return BEAZIFY_CATALOG.map((p) => ({ ...p, image: p.image ?? BEAZIFY_IMAGE[p.slug] }));
 }
 
 export { DISCIPLINE_LABEL, INDUSTRY_LABEL, formatNaira, formatUsd } from "./labels";

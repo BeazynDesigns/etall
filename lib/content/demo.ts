@@ -5,14 +5,16 @@
  * NEXT_PUBLIC_DEMO_CONTENT=1 (never in production builds without it), and every page
  * shows a "Design preview · sample content" badge while it's on.
  */
-import type { Article, ArticleCard, Stat, TeamMember, Testimonial, Tone } from "./types";
+import coverAiSprint from "@/assets/insights/ai-sprint.webp";
+import coverFashion from "@/assets/insights/fashion.webp";
+import coverMobile from "@/assets/insights/mobile.webp";
+import coverRaise from "@/assets/insights/raise.webp";
+import type { Article, ArticleCard, Stat, TeamMember, Testimonial } from "./types";
+
+// Article covers are AI-generated editorial photos (OpenAI gpt-image-2, 2026-12-11), like the
+// articles themselves placeholders until real ones are written.
 
 export const DEMO = process.env.NEXT_PUBLIC_DEMO_CONTENT === "1";
-
-const art = (seed: string, tone: Tone, motif?: "rings" | "bars" | "grid" | "wave" | "orbit") => ({
-  alt: "",
-  art: { seed, tone, motif },
-});
 
 // ------------------------------------------------------------------ proof
 export const demoStats: Stat[] = [
@@ -78,7 +80,7 @@ const articles: Article[] = [
       "Data costs, shared phones and patchy networks change what good UX means. Five patterns we use on every launch.",
     publishedAt: "2026-11-18T09:00:00Z",
     author: { name: "Tolu Bankole", role: "Design lead" },
-    cover: art("insight-mobile", "violet", "bars"),
+    cover: { src: coverMobile, fit: "cover", alt: "A woman on a Lagos bus using a simple mobile app" },
     readingMinutes: 6,
     relatedServices: [{ label: "Web, app & product", href: "/services/digital" }],
     body: [
@@ -115,7 +117,11 @@ const articles: Article[] = [
     excerpt: "AI didn't design the identity. It cleared the busywork so the designers could.",
     publishedAt: "2026-10-02T09:00:00Z",
     author: { name: "Samson", role: "Founder" },
-    cover: art("insight-ai", "signal", "orbit"),
+    cover: {
+      src: coverAiSprint,
+      fit: "cover",
+      alt: "Designers laying out logo sketches and colour swatches on a studio table",
+    },
     readingMinutes: 5,
     relatedServices: [{ label: "AI products & automation", href: "/services/ai" }],
     body: [
@@ -130,7 +136,11 @@ const articles: Article[] = [
     excerpt: "What we learned about print, minimums and speed from a year of making things for Lagos brands.",
     publishedAt: "2026-08-21T09:00:00Z",
     author: { name: "Zainab Musa", role: "Producer" },
-    cover: art("insight-fashion", "beazify", "grid"),
+    cover: {
+      src: coverFashion,
+      fit: "cover",
+      alt: "Printed T-shirts and Ankara fabric in a Lagos garment workshop",
+    },
     readingMinutes: 7,
     relatedServices: [{ label: "Print & merchandise", href: "/services/make" }],
     body: [
@@ -145,7 +155,11 @@ const articles: Article[] = [
     excerpt: "A look at 40 African seed decks and what the funded ones had in common.",
     publishedAt: "2026-07-09T09:00:00Z",
     author: { name: "Samson", role: "Founder" },
-    cover: art("insight-raise", "amber", "rings"),
+    cover: {
+      src: coverRaise,
+      fit: "cover",
+      alt: "A founder marking up printed pitch deck pages beside a brand guidelines book",
+    },
     readingMinutes: 8,
     relatedServices: [{ label: "Brand strategy & identity", href: "/services/brand" }],
     body: body("Investors see hundreds of decks."),

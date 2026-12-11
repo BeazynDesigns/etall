@@ -21,6 +21,31 @@ export function Picture({
   className?: string;
 }) {
   if (image.src) {
+    // Staged work: the backdrop fills any frame ratio, the work (shadows baked in) is never cropped.
+    if (image.scene)
+      return (
+        <span className="absolute inset-0 block">
+          <NextImage
+            src={image.scene}
+            alt=""
+            fill
+            sizes={sizes}
+            placeholder="blur"
+            className="object-cover"
+          />
+          <span className="absolute inset-[4%]">
+            <NextImage
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes={sizes}
+              preload={priority}
+              fetchPriority={priority ? "high" : undefined}
+              className={cn("object-contain", className)}
+            />
+          </span>
+        </span>
+      );
     if (image.fit === "contain")
       return (
         <span

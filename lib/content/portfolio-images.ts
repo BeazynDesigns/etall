@@ -45,6 +45,8 @@ import i_qube_mfb__app from "@/assets/work/qube-mfb/app.webp";
 import i_rrs_lagos__fleet from "@/assets/work/rrs-lagos/fleet.webp";
 import i_rrs_lagos__identity from "@/assets/work/rrs-lagos/identity.webp";
 import i_shared__apps_strip from "@/assets/work/shared/apps-strip.webp";
+import i_shared__backdrop_dark from "@/assets/work/shared/backdrop-dark.webp";
+import i_shared__backdrop_warm from "@/assets/work/shared/backdrop-warm.webp";
 import i_shared__beazyn_merch from "@/assets/work/shared/beazyn-merch.webp";
 import i_shared__logo_wall from "@/assets/work/shared/logo-wall.webp";
 import i_shoppers_warehouse__web_and_app from "@/assets/work/shoppers-warehouse/web-and-app.webp";
@@ -151,6 +153,8 @@ export const W = {
   },
   shared: {
     "apps-strip": i_shared__apps_strip,
+    "backdrop-dark": i_shared__backdrop_dark,
+    "backdrop-warm": i_shared__backdrop_warm,
     "beazyn-merch": i_shared__beazyn_merch,
     "logo-wall": i_shared__logo_wall,
   },

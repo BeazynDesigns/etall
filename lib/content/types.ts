@@ -23,6 +23,8 @@ export type Img = {
   src?: StaticImageData;
   fit?: "cover" | "contain";
   backdrop?: "light" | "dark" | "none";
+  /** A photographed backdrop that fills the frame behind a transparent `src` (contain only). */
+  scene?: StaticImageData;
   alt: string;
   lqip?: string;
   art?: Art;

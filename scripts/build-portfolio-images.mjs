@@ -35,23 +35,22 @@ const JOBS = [
   [l("project/gallery-1.jpg"), "qube-mfb", "app-family", {}],
   [a(22), "purplepay", "app", { trim: true }],
   [a(21), "music-banq", "app", { trim: true }],
-  [
-    a(24),
-    "mixengen",
-    "dashboard",
-    {
-      // Real user emails, usernames and the admin's handle are blurred before publishing.
-      redact: [
-        { left: 326, top: 398, width: 230, height: 296 },
-        { left: 880, top: 248, width: 96, height: 30 },
-      ],
-      trim: true,
-    },
-  ],
+  // [
+  //   a(24),
+  //   "mixengen",
+  //   "dashboard",
+  //   {
+  //     // Real user emails, usernames and the admin's handle are blurred before publishing.
+  //     redact: [
+  //       { left: 326, top: 398, width: 230, height: 296 },
+  //       { left: 880, top: 248, width: 96, height: 30 },
+  //     ],
+  //     trim: true,
+  //   },
+  // ],
   [a(25), "food-delivery-app", "app", { trim: true }],
-  [p("shoppers-warehouse"), "shoppers-warehouse", "web-and-app", {}],
-  [p("agc-courier"), "agc-courier", "website", {}],
-  [l("project/gallery-3.jpg"), "the-soup-bay", "website", {}],
+  // agc-courier/website, shoppers-warehouse/web-and-app, the-soup-bay/website and
+  // mixengen/dashboard are now staged by scripts/web-mockups/stage.mjs; don't rebuild them here.
   [p("apps-strip"), "shared", "apps-strip", {}],
   // Brand, campaigns, environments
   [a(16), "rrs-lagos", "fleet", { trim: true }],

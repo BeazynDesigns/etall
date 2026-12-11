@@ -68,7 +68,8 @@ export function WhatWeMake({ services }: { services: Service[] }) {
                 {image ? (
                   <div className="relative mt-auto aspect-[16/10] w-full transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.02]">
                     <Picture
-                      image={{ ...image, backdrop: "none" }}
+                      // The card is the backdrop here, so staged work floats on it without its scene.
+                      image={{ ...image, backdrop: "none", scene: undefined }}
                       sizes="(min-width: 1024px) 55vw, (min-width: 768px) 50vw, 100vw"
                     />
                   </div>

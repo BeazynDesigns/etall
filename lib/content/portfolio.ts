@@ -17,6 +17,13 @@ const shot = (src: StaticImageData, alt: string, backdrop: "light" | "dark" = "l
   backdrop,
 });
 const photo = (src: StaticImageData, alt: string): Img => ({ src, alt, fit: "cover" });
+/** Real screenshots staged on the AI backdrop (scripts/web-mockups/stage.mjs). */
+const staged = (src: StaticImageData, alt: string, scene: "warm" | "dark" = "warm"): Img => ({
+  src,
+  alt,
+  fit: "contain",
+  scene: W.shared[`backdrop-${scene}`],
+});
 
 const FORMATS = { name: "Formats Nigeria", role: "Delivery partner" };
 
@@ -232,7 +239,7 @@ const ENTRIES: Entry[] = [
         "Art design, video production and YouTube promotion for gospel artists, from the cover to the release campaign.",
       ),
       full(
-        shot(W["music-promotion"].campaign, "Release artwork for Peace Ige, A Winner and Jesus Everywhere"),
+        staged(W["music-promotion"].campaign, "Release artwork for Peace Ige, A Winner and Jesus Everywhere"),
       ),
       pair(
         shot(W["music-promotion"]["peace-ige"], "Our God Is Able by Peace Ige, trending in a music app"),
@@ -356,7 +363,7 @@ const ENTRIES: Entry[] = [
     disciplines: ["web"],
     industry: "media",
     media: {
-      image: shot(
+      image: staged(
         W.mixengen.dashboard,
         "Mixengen admin dashboard listing users (personal details blurred)",
         "dark",
@@ -368,7 +375,7 @@ const ENTRIES: Entry[] = [
         "An admin platform for Mixengen: manage artists, admins and engineers, projects, services, transactions, financials and coupons.",
       ),
       wide(
-        shot(
+        staged(
           W.mixengen.dashboard,
           "Mixengen admin dashboard, user management view (personal details blurred)",
           "dark",
@@ -492,7 +499,7 @@ const ENTRIES: Entry[] = [
     disciplines: ["web", "app"],
     industry: "retail",
     media: {
-      image: shot(
+      image: staged(
         W["shoppers-warehouse"]["web-and-app"],
         "Shoppers Warehouse e-commerce website and mobile app",
       ),
@@ -502,7 +509,7 @@ const ENTRIES: Entry[] = [
         "Scope",
         "An e-commerce website and a mobile app on the App Store and Google Play, with categories from phones and electronics to groceries and fashion.",
       ),
-      full(shot(W["shoppers-warehouse"]["web-and-app"], "Shoppers Warehouse on desktop and mobile")),
+      full(staged(W["shoppers-warehouse"]["web-and-app"], "Shoppers Warehouse on desktop and mobile")),
     ],
     credits: [{ name: "Beazyn", role: "Web and app design, development" }],
   },
@@ -513,13 +520,15 @@ const ENTRIES: Entry[] = [
     clientWebsite: "https://agccourier.com",
     disciplines: ["web"],
     industry: "logistics",
-    media: { image: shot(W["agc-courier"].website, "AGC Courier website with a Track Your Shipment search") },
+    media: {
+      image: staged(W["agc-courier"].website, "AGC Courier website with a Track Your Shipment search"),
+    },
     solution: [
       text(
         "Scope",
         "A logistics platform and website with shipment tracking, shipping and business services.",
       ),
-      full(shot(W["agc-courier"].website, "AGC Courier website on a laptop")),
+      full(staged(W["agc-courier"].website, "AGC Courier website in a browser window")),
     ],
     credits: [{ name: "Beazyn", role: "Web design and development" }],
   },
@@ -551,11 +560,11 @@ const ENTRIES: Entry[] = [
     disciplines: ["web"],
     industry: "food",
     media: {
-      image: photo(W["the-soup-bay"].website, "thesoupbay.com website, a long page of soups and dishes"),
+      image: staged(W["the-soup-bay"].website, "thesoupbay.com website, a long page of soups and dishes"),
     },
     solution: [
       text("Scope", "Website design for The Soup Bay (thesoupbay.com)."),
-      full(photo(W["the-soup-bay"].website, "The Soup Bay website")),
+      full(staged(W["the-soup-bay"].website, "The Soup Bay website")),
     ],
     credits: [{ name: "Beazyn", role: "Web design" }],
   },
