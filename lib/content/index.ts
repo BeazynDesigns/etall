@@ -19,6 +19,7 @@ import {
 } from "@/lib/sanity/queries";
 import { BEAZIFY_CATALOG } from "./beazify-catalog";
 import { BEAZIFY_IMAGE } from "./beazify-images";
+import { TEAM } from "./team";
 import * as demo from "./demo";
 import {
   portfolioCaseStudy,
@@ -428,7 +429,8 @@ export async function getTeam(): Promise<TeamMember[]> {
       photo: m.photo?.asset ? img(m.photo as SImg) : undefined,
       candid: m.candid?.asset ? img(m.candid as SImg) : undefined,
     }));
-  return isPreview ? demo.demoTeam : [];
+  // The real team, safe in production.
+  return TEAM;
 }
 
 export async function getArticles(): Promise<ArticleCard[]> {

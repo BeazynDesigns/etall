@@ -7,6 +7,7 @@ import { ProcessSteps } from "@/components/page/ProcessSteps";
 import NextImage from "next/image";
 import logoWall from "@/assets/work/shared/logo-wall.webp";
 import { TeamGrid } from "@/components/studio/TeamGrid";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { getRoles, getStudio, getTeam } from "@/lib/content";
 import { breadcrumbs, JsonLd } from "@/lib/seo/JsonLd";
@@ -126,10 +127,18 @@ export default async function StudioPage() {
 
       {team.length > 0 && (
         <section aria-labelledby="team" className="py-section">
-          <h2 id="team" className="container-site mb-12 text-h2">
-            The team
-          </h2>
-          <TeamGrid team={team} />
+          <SectionHeader
+            id="team"
+            label="The team"
+            title={
+              <>
+                The people behind <em className="text-muted not-italic">the work.</em>
+              </>
+            }
+          />
+          <div className="mt-12 md:mt-16">
+            <TeamGrid team={team} />
+          </div>
         </section>
       )}
 

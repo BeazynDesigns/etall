@@ -9,7 +9,7 @@ import coverAiSprint from "@/assets/insights/ai-sprint.webp";
 import coverFashion from "@/assets/insights/fashion.webp";
 import coverMobile from "@/assets/insights/mobile.webp";
 import coverRaise from "@/assets/insights/raise.webp";
-import type { Article, ArticleCard, Stat, TeamMember, Testimonial } from "./types";
+import type { Article, ArticleCard, Stat, Testimonial } from "./types";
 
 // Article covers are AI-generated editorial photos (OpenAI gpt-image-2, 2026-12-11), like the
 // articles themselves placeholders until real ones are written.
@@ -37,34 +37,6 @@ export const demoTestimonials: Testimonial[] = [
     name: "Dr. Kunle Martins",
     title: "Medical Director",
     company: "Nimbus Health",
-  },
-];
-
-// ------------------------------------------------------------------ team
-export const demoTeam: TeamMember[] = [
-  {
-    name: "Samson",
-    slug: "samson",
-    role: "Founder & creative director",
-    bio: "Samson founded Beazyn to give African companies the craft of a top global studio, then built Beazify so the brands we design can be printed, worn and gifted.",
-  },
-  {
-    name: "Tolu Bankole",
-    slug: "tolu-bankole",
-    role: "Design lead",
-    bio: "Tolu leads identity and product design, and runs the studio's weekly critique.",
-  },
-  {
-    name: "Ifeanyi Obi",
-    slug: "ifeanyi-obi",
-    role: "Engineering lead",
-    bio: "Ifeanyi builds the websites, apps and AI products, and keeps them fast on real Nigerian networks.",
-  },
-  {
-    name: "Zainab Musa",
-    slug: "zainab-musa",
-    role: "Producer",
-    bio: "Zainab keeps every project on time, on budget and in conversation with the client.",
   },
 ];
 
