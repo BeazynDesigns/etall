@@ -1,0 +1,10 @@
+.next
+node_modules
+package-lock.json
+playwright-report
+test-results
+.lighthouseci
+docs/BRIEF.md
+lib/sanity/types.ts
+sanity/schema.json
+sanity/seed

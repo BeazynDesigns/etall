@@ -1,0 +1,1289 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* ==========================================================================
+   Beazyn design tokens: "Signal"
+   Source of truth: docs/BRIEF.md §4 and Addenda A/B.
+   Every text pairing below is verified WCAG AA (see Addendum B).
+   ========================================================================== */
+
+@theme {
+  /* Reset Tailwind's palette so only brand tokens exist. */
+  --color-*: initial;
+
+  /* Core palette */
+  --color-ink: #0b0b0c;
+  --color-paper: #f4f1ea;
+  /* Apple-style light system (2026-12 redesign) */
+  --color-snow: #ffffff;
+  --color-mist: #f5f5f7; /* tiles, footer, quiet sections */
+  --color-mist-deep: #e8e8ed;
+  --color-carbon: #1d1d1f; /* primary text on light */
+  --color-slate: #6e6e73; /* secondary text on light: 5.07:1 on white, 4.66:1 on mist */
+  --color-graphite: #1a1a1d;
+  --color-graphite-raised: #232327;
+  --color-stone: #8a8780; /* secondary text on dark only (5.49:1 on ink) */
+  --color-stone-deep: #67645d; /* secondary text on paper (5.23:1) */
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Signal: sampled from the logo mark */
+  /* Sampled from the 2026 logo (Beazyn-logo_color.png), top → bottom of the mark */
+  --color-signal-amber: #fcaa1d; /* gradient start · 10.2:1 on ink · never text on paper */
+  --color-signal-magenta: #d51f76; /* brand magenta · large text only on paper (4.34:1) */
+  --color-signal-violet: #a7028a; /* gradient end · accent + focus on paper (6.17:1) */
+  --color-signal-magenta-bright: #f0559a; /* magenta text + focus on dark */
+
+  /* Feedback */
+  --color-danger: #b3261e;
+  --color-danger-bright: #ff8a80;
+
+  /* Beazify (contained modules only, §7.3) */
+  --color-beazify-cyan: #3a9fdd;
+  --color-beazify-magenta: #f2373a;
+  --color-beazify-yellow: #ebc12b;
+  --color-beazify-key: #111111;
+  --color-beazify-ink: #1d1d1f;
+  --color-beazify-mist: #f5f5f7;
+
+  /* Typography */
+  --font-display: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist), "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Apple-like scale: big but composed, tight tracking, semibold. */
+  --text-display: clamp(3rem, 8.5vw, 8rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.035em;
+  --text-h1: clamp(2.5rem, 6vw, 5.5rem);
+  --text-h1--line-height: 1.02;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(2rem, 4.2vw, 3.75rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h3: clamp(1.375rem, 2vw, 2rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.015em;
+  --text-lead: clamp(1.1875rem, 1.4vw, 1.5rem);
+  --text-lead--line-height: 1.45;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.08em;
+
+  /* Breakpoints: 375 design base, OS posture < md (Addendum A) */
+  --breakpoint-xs: 22.5rem; /* 360 */
+  --breakpoint-3xl: 100rem; /* 1600 max grid */
+
+  /* Spacing: Tailwind's 4px multiplier covers 4…192 (p-1 … p-48). */
+  --spacing: 0.25rem;
+
+  /* Radius */
+  --radius-none: 0;
+  --radius-pill: 999px;
+  --radius-card: 28px;
+  --radius-panel: 28px;
+  --radius-tile: 16px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Spring approximation for OS press/release (overshoot ~3%) */
+  --ease-spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141 4.4%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017 19.4%,
+    1.067,
+    1.099 24.3%,
+    1.108 26%,
+    1.1,
+    1.083 30.4%,
+    1.026 35.7%,
+    1.003 39%,
+    0.989 42.4%,
+    0.984 46.4%,
+    0.994 56.9%,
+    1.001 66.5%,
+    1
+  );
+  --duration-ui: 240ms;
+  --duration-large: 800ms;
+
+  --shadow-dock: 0 12px 40px -12px rgb(0 0 0 / 0.28);
+  --shadow-sheet: 0 -20px 60px -20px rgb(0 0 0 / 0.3);
+
+  --animate-breathe: breathe 4.8s var(--ease-in-out) infinite;
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(1);
+      filter: saturate(1);
+    }
+    50% {
+      transform: scale(1.08);
+      filter: saturate(1.25);
+    }
+  }
+}
+
+/* Tokens that point at runtime variables must be `inline` so utilities read the
+   variable where they are used. Otherwise .theme-paper / breakpoints can't flip them. */
+@theme inline {
+  /* Semantic, theme-aware (set by .theme-ink / .theme-paper below) */
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-accent: var(--accent);
+  --color-focus: var(--focus);
+  --color-error: var(--error);
+
+  --spacing-gutter: var(--gutter);
+  --spacing-margin: var(--margin);
+  --spacing-section: var(--section);
+  --radius-surface: var(--surface-radius); /* 24px OS posture → 0 editorial */
+}
+
+/* --------------------------------------------------------------------------
+   Layout + posture variables
+   -------------------------------------------------------------------------- */
+:root {
+  /* Logo gradient: amber → coral → magenta → violet (oklab keeps the coral midtone clean) */
+  --signal: linear-gradient(
+    100deg in oklab,
+    var(--color-signal-amber),
+    var(--color-signal-magenta) 62%,
+    var(--color-signal-violet)
+  );
+  /* Text-safe on light (large type): coral → magenta → violet, every stop ≥ 3:1 on white */
+  --signal-deep: linear-gradient(
+    100deg in oklab,
+    #e0442f,
+    var(--color-signal-magenta) 55%,
+    var(--color-signal-violet)
+  );
+  /* Text-safe on dark: ends on bright magenta instead of violet (2.8:1 on ink) */
+  --signal-bright: linear-gradient(
+    100deg in oklab,
+    var(--color-signal-amber),
+    var(--color-signal-magenta-bright)
+  );
+
+  /* OS posture (mobile-first) */
+  --margin: 1.25rem; /* 20px */
+  --gutter: 1rem;
+  --section: 5.5rem; /* 88px */
+  --surface-radius: 24px;
+  --statusbar-h: 3.5rem;
+  --dock-h: 4rem;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  color-scheme: light;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --margin: 2rem;
+    --gutter: 1.5rem;
+    --section: 8rem;
+    --surface-radius: 28px; /* Apple-style rounded tiles on every screen */
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --gutter: 2rem; /* 32px */
+    --section: 10rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Themes. Default is light (Apple-style). .theme-ink makes a dark chapter
+   (hero, showreel, process story); .theme-paper is the warm alternate.
+   -------------------------------------------------------------------------- */
+:root,
+.theme-light {
+  --bg: var(--color-snow);
+  --fg: var(--color-carbon);
+  --muted: var(--color-slate);
+  --rule: rgb(0 0 0 / 0.1);
+  --surface: var(--color-mist);
+  --surface-raised: var(--color-snow);
+  --accent: var(--color-signal-violet);
+  --focus: var(--color-signal-violet);
+  --error: var(--color-danger);
+  --signal-text: var(--signal-deep);
+  --glass: rgb(255 255 255 / 0.72);
+  --glass-edge: rgb(0 0 0 / 0.08);
+  color-scheme: light;
+}
+
+.theme-ink {
+  --bg: var(--color-ink);
+  --fg: var(--color-paper);
+  --muted: var(--color-stone);
+  --rule: rgb(244 241 234 / 0.14);
+  --surface: var(--color-graphite);
+  --surface-raised: var(--color-graphite-raised);
+  --accent: var(--color-signal-magenta-bright);
+  --focus: var(--color-signal-magenta-bright);
+  --error: var(--color-danger-bright);
+  --signal-text: var(--signal-bright);
+  --glass: rgb(22 22 24 / 0.72);
+  --glass-edge: rgb(255 255 255 / 0.08);
+  color-scheme: dark;
+}
+
+.theme-paper {
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --muted: var(--color-stone-deep);
+  --rule: rgb(11 11 12 / 0.14);
+  --surface: var(--color-white);
+  --surface-raised: var(--color-white);
+  --accent: var(--color-signal-violet);
+  --focus: var(--color-signal-violet);
+  --error: var(--color-danger);
+  --signal-text: var(--signal-deep);
+  --glass: rgb(244 241 234 / 0.75);
+  --glass-edge: rgb(0 0 0 / 0.08);
+  color-scheme: light;
+}
+
+.theme-light,
+.theme-ink,
+.theme-paper {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    interpolate-size: allow-keywords;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-signal-violet);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Utilities
+   -------------------------------------------------------------------------- */
+
+/* 4 → 6 → 12 column grid, max 1600px */
+@utility grid-site {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+@utility py-section {
+  padding-block: var(--section);
+}
+
+/* Eyebrow label. Kept the name for compatibility; now Apple-style: small, semibold,
+   sentence case, no mono. */
+@utility label-mono {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  font-weight: 600;
+}
+
+/* Gradient text for 1–2 key words */
+@utility text-signal {
+  background-image: var(--signal-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-signal {
+  background-image: var(--signal);
+}
+
+/* Gradient border via layered backgrounds; inherits the current bg. */
+@utility border-signal {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    var(--signal-text) border-box;
+}
+
+/* OS posture: tactile press feedback */
+@utility pressable {
+  transition: transform var(--duration-ui) var(--ease-spring);
+  touch-action: manipulation;
+  &:active {
+    transform: scale(0.97);
+    transition-duration: 90ms;
+    transition-timing-function: var(--ease-out-expo);
+  }
+}
+
+/* Frosted OS material (dock, status bar, sheets) */
+@utility material {
+  background-color: var(--glass);
+  color: var(--fg);
+  box-shadow: 0 0 0 1px var(--glass-edge) inset;
+  backdrop-filter: saturate(1.8) blur(20px);
+}
+
+/* Thicker material for sheets and panels that carry reading text */
+@utility material-thick {
+  background-color: color-mix(in oklab, var(--bg) 94%, transparent);
+  box-shadow: 0 0 0 1px var(--glass-edge) inset;
+  backdrop-filter: saturate(1.6) blur(28px);
+  color: var(--fg);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility pt-safe {
+  padding-top: var(--safe-top);
+}
+
+@utility pb-safe {
+  padding-bottom: var(--safe-bottom);
+}
+
+/* --------------------------------------------------------------------------
+   Accordion (native <details>, animated where supported)
+   -------------------------------------------------------------------------- */
+details.accordion::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--duration-large) var(--ease-out-expo),
+    content-visibility var(--duration-large) allow-discrete;
+}
+details.accordion[open]::details-content {
+  block-size: auto;
+}
+details.accordion > summary {
+  list-style: none;
+}
+details.accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Bottom sheet (native <dialog>) */
+dialog.sheet {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  inset: auto 0 0 0;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--fg);
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    transform 520ms var(--ease-out-expo),
+    opacity 520ms var(--ease-out-expo),
+    overlay 520ms allow-discrete,
+    display 520ms allow-discrete;
+}
+dialog.sheet:not([open]) {
+  transform: translateY(100%);
+}
+@starting-style {
+  dialog.sheet[open] {
+    transform: translateY(100%);
+  }
+}
+dialog.sheet::backdrop {
+  background: rgb(0 0 0 / 0.5);
+  opacity: 1;
+  transition:
+    opacity 520ms var(--ease-out-expo),
+    overlay 520ms allow-discrete,
+    display 520ms allow-discrete;
+}
+dialog.sheet:not([open])::backdrop {
+  opacity: 0;
+}
+@starting-style {
+  dialog.sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+@media (width >= 48rem) {
+  /* Desktop twin: side panel */
+  dialog.sheet {
+    inset: 0 0 0 auto;
+    width: min(28rem, 100%);
+    height: 100dvh;
+    padding: 0.75rem;
+  }
+  dialog.sheet:not([open]) {
+    transform: translateX(100%);
+  }
+  @starting-style {
+    dialog.sheet[open] {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion: no smooth scroll, no springs, simple fades only (§4.5)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .pressable:active {
+    transform: none;
+  }
+  dialog.sheet,
+  dialog.sheet:not([open]) {
+    transform: none;
+    transition-property: opacity, overlay, display;
+    transition-duration: 200ms;
+  }
+  dialog.sheet:not([open]) {
+    opacity: 0;
+  }
+  details.accordion::details-content {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Signal orb
+   -------------------------------------------------------------------------- */
+.signal-orb__core {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 28%, rgb(255 255 255 / 0.55), transparent 42%),
+    conic-gradient(
+      from 200deg,
+      var(--color-signal-amber),
+      var(--color-signal-magenta),
+      var(--color-signal-violet),
+      var(--color-signal-magenta-bright),
+      var(--color-signal-amber)
+    );
+  box-shadow: 0 0 18px -2px rgb(240 85 154 / 0.55);
+  animation: var(--animate-breathe);
+}
+.signal-orb[data-state="answering"] .signal-orb__core {
+  animation: orb-stream 1.6s linear infinite;
+}
+.signal-orb__ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-signal-magenta-bright);
+  animation: orb-ripple 1.4s var(--ease-out-expo) infinite;
+}
+@keyframes orb-stream {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orb-ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal-orb__core,
+  .signal-orb__ripple {
+    animation: none;
+  }
+  .signal-orb[data-state="listening"] .signal-orb__core {
+    box-shadow: 0 0 0 3px var(--color-signal-magenta-bright);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Phase 3: motion system
+   -------------------------------------------------------------------------- */
+
+/* Reveal (IntersectionObserver toggles data-reveal) */
+.reveal[data-reveal] {
+  transition:
+    opacity var(--duration-large) var(--ease-out-expo),
+    transform var(--duration-large) var(--ease-out-expo);
+}
+.reveal[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translate3d(0, 2.5rem, 0);
+}
+
+/* SplitLines: per-word masks, staggered by line */
+.split-mask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.split-word {
+  display: inline-block;
+  transition: transform 900ms var(--ease-out-expo);
+}
+[data-split="ready"] .split-word {
+  transform: translate3d(0, 110%, 0);
+}
+[data-split="in"] .split-word {
+  transform: none;
+}
+
+/* Full-screen menu (native dialog) */
+dialog.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  color: var(--fg);
+  opacity: 1;
+  transition:
+    opacity 400ms var(--ease-out-expo),
+    overlay 400ms allow-discrete,
+    display 400ms allow-discrete;
+}
+dialog.menu:not([open]) {
+  opacity: 0;
+}
+@starting-style {
+  dialog.menu[open] {
+    opacity: 0;
+  }
+}
+dialog.menu::backdrop {
+  background: transparent;
+}
+dialog.menu .menu-item {
+  transition:
+    opacity 700ms var(--ease-out-expo),
+    transform 700ms var(--ease-spring);
+  transition-delay: calc(var(--i, 0) * 45ms + 80ms);
+}
+@starting-style {
+  dialog.menu[open] .menu-item {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0) scale(0.92);
+  }
+}
+@media (width >= 48rem) {
+  @starting-style {
+    dialog.menu[open] .menu-item {
+      opacity: 0;
+      transform: translate3d(0, 2.5rem, 0);
+    }
+  }
+  /* Dim the others while one link is hovered */
+  .menu-list:has(.menu-link:hover) .menu-link:not(:hover) {
+    opacity: 0.35;
+  }
+  .menu-link {
+    transition: opacity 300ms var(--ease-out-expo);
+  }
+}
+
+/* Marquee */
+.marquee-track {
+  --marquee-gap: 4rem;
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.group\/marquee:hover .marquee-track,
+.group\/marquee:focus-within .marquee-track,
+.marquee-track[data-paused] {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Custom cursor (fine pointers, motion allowed) */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor summary,
+html.has-cursor label,
+html.has-cursor [role="button"] {
+  cursor: none;
+}
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor select,
+html.has-cursor [contenteditable] {
+  cursor: auto;
+}
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+.cursor__body {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 999px;
+  background: var(--color-paper);
+  transition:
+    width 400ms var(--ease-out-expo),
+    height 400ms var(--ease-out-expo),
+    margin 400ms var(--ease-out-expo),
+    opacity 200ms,
+    transform 200ms var(--ease-out-expo);
+}
+.cursor[data-hover="true"] .cursor__body {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  opacity: 0.9;
+}
+.cursor[data-label="true"] {
+  mix-blend-mode: normal;
+}
+.cursor[data-label="true"] .cursor__body {
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  background: var(--signal);
+}
+.cursor__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-paper);
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.cursor[data-label="true"] .cursor__label {
+  opacity: 1;
+}
+.cursor[data-text="true"] .cursor__body,
+.cursor[data-hidden="true"] .cursor__body {
+  opacity: 0;
+}
+.cursor[data-down="true"] .cursor__body {
+  transform: scale(0.8);
+}
+
+/* --------------------------------------------------------------------------
+   Page transitions (View Transitions). Header stays anchored.
+   -------------------------------------------------------------------------- */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* Phone posture: OS push (forward) / pop (back) */
+::view-transition-old(.page) {
+  animation: 520ms var(--ease-out-expo) both page-push-out;
+}
+::view-transition-new(.page) {
+  animation: 520ms var(--ease-out-expo) both page-push-in;
+}
+::view-transition-old(.page-back) {
+  animation: 520ms var(--ease-out-expo) both page-pop-out;
+}
+::view-transition-new(.page-back) {
+  animation: 520ms var(--ease-out-expo) both page-pop-in;
+}
+@keyframes page-push-out {
+  to {
+    transform: translate3d(-28%, 0, 0);
+    filter: brightness(0.6);
+  }
+}
+@keyframes page-push-in {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+@keyframes page-pop-out {
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+@keyframes page-pop-in {
+  from {
+    transform: translate3d(-28%, 0, 0);
+    filter: brightness(0.6);
+  }
+}
+
+/* Desktop posture: Framer-style card stack. The old page sinks back into a rounded, dimmed
+   card; the new page rises over it with rounded top corners that flatten as it lands.
+   A thin signal line leads the new page in, the only brand colour in the move. */
+@media (width >= 48rem) {
+  ::view-transition {
+    background: var(--color-carbon);
+  }
+  ::view-transition-old(.page),
+  ::view-transition-old(.page-back) {
+    animation: 760ms var(--ease-out-expo) both page-sink;
+    transform-origin: 50% 0;
+  }
+  ::view-transition-new(.page) {
+    animation: 900ms var(--ease-out-expo) 120ms both page-rise;
+  }
+  ::view-transition-new(.page-back) {
+    animation: 900ms var(--ease-out-expo) 120ms both page-drop;
+  }
+  ::view-transition-group(.page),
+  ::view-transition-group(.page-back) {
+    overflow: clip;
+  }
+}
+@keyframes page-sink {
+  to {
+    transform: scale(0.92) translateY(2%);
+    border-radius: 28px;
+    filter: brightness(0.55) blur(2px);
+  }
+}
+@keyframes page-rise {
+  from {
+    transform: translateY(100%);
+    border-radius: 36px 36px 0 0;
+    box-shadow:
+      0 -2px 0 var(--color-signal-magenta),
+      0 -40px 80px -20px rgb(0 0 0 / 0.5);
+  }
+  to {
+    transform: none;
+    border-radius: 0;
+    box-shadow: 0 0 0 transparent;
+  }
+}
+@keyframes page-drop {
+  from {
+    transform: translateY(-100%);
+    border-radius: 0 0 36px 36px;
+  }
+  to {
+    transform: none;
+    border-radius: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion for Phase 3 pieces: simple fades only
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition {
+    background: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 180ms !important;
+    animation-name: none !important;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .marquee-clone,
+  .marquee-control {
+    display: none;
+  }
+  .marquee-viewport {
+    mask-image: none;
+  }
+  dialog.menu .menu-item {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Phase 4: Journey. Horizontal, pinned layout only for wide screens with motion,
+   decided in CSS so there's no layout jump when GSAP arrives.
+   -------------------------------------------------------------------------- */
+@media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
+  .journey {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100svh;
+    padding-block: 0;
+  }
+  .journey-track {
+    flex-direction: row;
+    width: max-content;
+    max-width: none;
+    gap: 4rem;
+    margin-top: 4rem;
+    padding-right: 20vw;
+  }
+  .journey-stage {
+    width: min(72vw, 1100px);
+    padding: 0;
+    background: transparent;
+  }
+  .journey-progress {
+    display: block;
+  }
+}
+
+/* 404: the ribbon drifts, looking for the thread */
+@media (prefers-reduced-motion: no-preference) {
+  .lost-ribbon g {
+    animation: lost-drift 9s var(--ease-in-out) infinite alternate;
+    transform-origin: 40% 50%;
+  }
+}
+@keyframes lost-drift {
+  to {
+    transform: rotate(-4deg) translate3d(2%, -3%, 0);
+  }
+}
+
+/* Page headline rise: CSS-only, painted from the first frame (opacity never 0) so it
+   doesn't delay the largest contentful paint. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 1000ms var(--ease-out-expo) both;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0.02;
+    transform: translate3d(0, 0.35em, 0);
+  }
+}
+
+/* Below-the-fold sections: skip style/layout/paint until near the viewport (mobile TBT).
+   "auto" remembers the real size once rendered, so scrolling stays stable. */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
+
+/* Studio backdrops for bundled portfolio cutouts (Picture with fit="contain"). A soft
+   vignette like a photo sweep, light by default so dark garments and devices read. */
+@utility studio-light {
+  background: radial-gradient(120% 95% at 50% 30%, #f7f5f0 0%, #ebe8e1 55%, #d9d5cb 100%);
+}
+@utility studio-dark {
+  background: radial-gradient(120% 95% at 50% 30%, #2c2b30 0%, #1c1b1f 55%, #121214 100%);
+}
+@utility studio-shadow {
+  filter: drop-shadow(0 18px 28px rgb(0 0 0 / 0.2));
+}
+
+/* --------------------------------------------------------------------------
+   Make page: "From mock-up to match day" scroll scenes (CSS scroll-driven).
+   Base: the real photo fills the frame and the mock-up sits as an inset card.
+   With scroll timelines + motion allowed: the mock-up starts full-frame and
+   shrinks into its corner as the scene scrolls, revealing the photo.
+   -------------------------------------------------------------------------- */
+.mtr-mock {
+  top: 50%;
+  left: 3%;
+  right: 64%;
+  bottom: 4%;
+}
+.mtr-label-real {
+  opacity: 1;
+}
+.mtr-label-mock {
+  opacity: 0;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mtr-scene {
+      height: 190svh;
+      view-timeline: --mtr block;
+    }
+    .mtr-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+    }
+    .mtr-mock {
+      animation: mtr-shrink linear both;
+      animation-timeline: --mtr;
+      animation-range: contain 8% contain 62%;
+    }
+    .mtr-photo {
+      animation: mtr-settle linear both;
+      animation-timeline: --mtr;
+      animation-range: contain 8% contain 70%;
+    }
+    .mtr-label-mock {
+      animation: mtr-fade-out linear both;
+      animation-timeline: --mtr;
+      animation-range: contain 20% contain 40%;
+    }
+    .mtr-label-real {
+      animation: mtr-fade-in linear both;
+      animation-timeline: --mtr;
+      animation-range: contain 40% contain 60%;
+    }
+  }
+}
+@keyframes mtr-shrink {
+  from {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+  }
+}
+@keyframes mtr-settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+@keyframes mtr-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes mtr-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Tiles that rise and sharpen as they enter view (CSS view timeline, no JS). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise-in {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .rise-in .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.96);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(-6%) scale(1.12);
+  }
+  to {
+    transform: translateY(6%) scale(1.12);
+  }
+}
+
+/* App showcase: slides placed by their offset from the active one (set inline). */
+.app-slide {
+  transition:
+    transform 900ms var(--ease-out-expo),
+    opacity 900ms var(--ease-out-expo),
+    filter 900ms var(--ease-out-expo);
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-slide {
+    transition: opacity 200ms linear;
+  }
+}
+
+/* "Trusted by" strip: softer, wider edge fade and a gentle entrance. */
+@media (prefers-reduced-motion: no-preference) {
+  .client-strip .marquee-viewport {
+    mask-image: linear-gradient(90deg, transparent, black 18%, black 82%, transparent);
+    animation: strip-in 1.4s var(--ease-out-expo) 0.4s both;
+  }
+}
+@keyframes strip-in {
+  from {
+    opacity: 0;
+  }
+}
+.client-strip {
+  overflow-x: clip;
+}
+
+/* --------------------------------------------------------------------------
+   Signature intro (components/motion/Intro.tsx). ~2s, first visit per session.
+   Draw the mark → fill → the mark becomes a portal that opens onto the hero.
+   -------------------------------------------------------------------------- */
+@property --hole {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000; /* above everything, incl. consent and the preview badge */
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+  pointer-events: none;
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), black calc(var(--hole) + 0.5%));
+  animation: intro-open 1000ms cubic-bezier(0.7, 0, 0.2, 1) 1300ms both;
+}
+.intro[data-skip] {
+  display: none;
+}
+.intro-glow {
+  position: absolute;
+  width: 34vmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--signal);
+  filter: blur(60px);
+  opacity: 0;
+  animation: intro-glow 1400ms var(--ease-out-expo) 300ms both;
+}
+.intro-mark {
+  position: relative;
+  width: clamp(64px, 8vw, 112px);
+  overflow: visible;
+  animation:
+    intro-settle 1200ms var(--ease-out-expo) both,
+    intro-zoom 1000ms cubic-bezier(0.7, 0, 0.2, 1) 1300ms both;
+}
+.intro-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 950ms var(--ease-in-out) 80ms both;
+}
+.intro-fill {
+  opacity: 0;
+  animation: intro-fillin 450ms ease-out 820ms both;
+}
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-fillin {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-settle {
+  from {
+    transform: scale(0.86);
+  }
+}
+@keyframes intro-glow {
+  40% {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.12;
+  }
+}
+@keyframes intro-zoom {
+  to {
+    transform: scale(16);
+    opacity: 0;
+  }
+}
+@keyframes intro-open {
+  to {
+    --hole: 150%;
+    visibility: hidden;
+  }
+}
+/* The hero waits for the portal, then rises (LCP is unaffected: the headline is already
+   painted at its start opacity under the intro). */
+html:has(.intro:not([data-skip])) .rise {
+  animation-delay: 1.45s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Phase 2: scroll-driven chapters (CSS view timelines; static without support
+   or with reduced motion).
+   -------------------------------------------------------------------------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Hero content recedes as the page scrolls on. */
+    .hero-out {
+      animation: hero-out linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 75%;
+    }
+    /* A dark chapter starts as an inset rounded card and opens to full bleed. */
+    .chapter-expand {
+      animation: chapter-expand linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    /* Imagery drifts slightly inside its frame. */
+    .parallax {
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes hero-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6%) scale(0.94);
+  }
+}
+@keyframes chapter-expand {
+  from {
+    clip-path: inset(0 4% round 40px);
+  }
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}
+@keyframes parallax {
+  from {
+    transform: translateY(-4%) scale(1.08);
+  }
+  to {
+    transform: translateY(4%) scale(1.08);
+  }
+}
+
+/* Showreel frame grows from a smaller rounded card to full width as it scrolls in. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reel-grow > div {
+      animation: reel-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes reel-grow {
+  from {
+    transform: scale(0.86);
+    border-radius: 48px;
+  }
+}

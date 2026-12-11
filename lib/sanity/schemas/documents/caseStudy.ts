@@ -1,0 +1,202 @@
+import { defineArrayMember, defineField, defineType } from "sanity";
+import { DISCIPLINES, INDUSTRIES } from "../../constants";
+import { solutionBlockTypes } from "../objects/caseBlocks";
+import { placeholderFields, statusGroup, todoTitle } from "../shared";
+
+/** Brief §5.3 + §9.2. The centre of gravity of the site. */
+export const caseStudy = defineType({
+  name: "caseStudy",
+  title: "Case study",
+  type: "document",
+  groups: [
+    { name: "overview", title: "Overview", default: true },
+    { name: "story", title: "Story" },
+    { name: "results", title: "Results" },
+    { name: "beazify", title: "Beazify" },
+    { name: "meta", title: "SEO and AI" },
+    statusGroup,
+  ],
+  fields: [
+    ...placeholderFields,
+    defineField({
+      name: "title",
+      title: "Headline",
+      type: "string",
+      group: "overview",
+      description:
+        'Say what changed for the client: "Turning a Lagos bakery into a national brand", not "Bakery branding project".',
+      validation: (r) => r.required().max(90),
+    }),
+    defineField({
+      name: "slug",
+      type: "slug",
+      group: "overview",
+      options: { source: "title", maxLength: 80 },
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: "client",
+      type: "reference",
+      to: [{ type: "client" }],
+      group: "overview",
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: "year",
+      type: "number",
+      group: "overview",
+      validation: (r) => r.required().integer().min(2015).max(2035),
+    }),
+    defineField({
+      name: "disciplines",
+      type: "array",
+      group: "overview",
+      of: [defineArrayMember({ type: "string" })],
+      options: { list: [...DISCIPLINES], layout: "grid" },
+      validation: (r) => r.required().min(1),
+    }),
+    defineField({
+      name: "industry",
+      type: "string",
+      group: "overview",
+      options: { list: [...INDUSTRIES] },
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: "services",
+      title: "Services used",
+      type: "array",
+      group: "overview",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "service" }] })],
+      description: "Links this work to service pages, and service pages back to this work.",
+    }),
+    defineField({
+      name: "heroMedia",
+      title: "Hero media",
+      type: "media",
+      group: "overview",
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: "cardMedia",
+      title: "Card loop",
+      type: "media",
+      group: "overview",
+      description: "Optional 3s loop for work cards. Falls back to the hero image.",
+    }),
+    defineField({
+      name: "featured",
+      title: "Show in Selected work on the home page",
+      type: "boolean",
+      group: "overview",
+      initialValue: false,
+    }),
+    defineField({
+      name: "orderRank",
+      title: "Sort order",
+      type: "number",
+      group: "overview",
+      initialValue: 100,
+      description: "Lower shows first.",
+    }),
+    defineField({
+      name: "snapshot",
+      type: "object",
+      group: "story",
+      description: "One line each.",
+      fields: [
+        defineField({ name: "challenge", type: "string", validation: (r) => r.required().max(140) }),
+        defineField({
+          name: "whatWeDid",
+          title: "What we did",
+          type: "string",
+          validation: (r) => r.required().max(140),
+        }),
+        defineField({ name: "result", type: "string", validation: (r) => r.required().max(140) }),
+      ],
+    }),
+    defineField({
+      name: "challenge",
+      title: "The challenge",
+      type: "simpleText",
+      group: "story",
+      description: "80–150 words.",
+    }),
+    defineField({
+      name: "process",
+      type: "array",
+      group: "story",
+      description: "Strategy boards, sketches, moodboards. Judges love seeing the thinking.",
+      of: [defineArrayMember({ type: "figure" })],
+    }),
+    defineField({
+      name: "solution",
+      title: "The solution",
+      type: "array",
+      group: "story",
+      of: solutionBlockTypes.map((type) => defineArrayMember({ type })),
+    }),
+    defineField({
+      name: "results",
+      type: "array",
+      group: "results",
+      of: [defineArrayMember({ type: "stat" })],
+      description: "3–4 real numbers. The first one also shows on work cards.",
+      validation: (r) => r.max(4),
+    }),
+    defineField({ name: "testimonial", type: "reference", to: [{ type: "testimonial" }], group: "results" }),
+    defineField({
+      name: "credits",
+      type: "array",
+      group: "results",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "teamMember" }] })],
+    }),
+    defineField({
+      name: "madeWithBeazify",
+      title: "Made with Beazify",
+      type: "object",
+      group: "beazify",
+      description: "Fill in when print or merchandise was produced by Beazify.",
+      fields: [
+        defineField({
+          name: "summary",
+          type: "string",
+          description: 'e.g. "Launch kits, staff tees and 2,000 tote bags."',
+        }),
+        defineField({
+          name: "products",
+          type: "array",
+          of: [defineArrayMember({ type: "reference", to: [{ type: "beazifyProduct" }] })],
+        }),
+        defineField({ name: "gallery", type: "array", of: [defineArrayMember({ type: "figure" })] }),
+      ],
+    }),
+    defineField({
+      name: "tldr",
+      title: "TL;DR",
+      type: "text",
+      rows: 3,
+      group: "meta",
+      description: "Generated at publish in Phase 7, then edited by a person.",
+    }),
+    defineField({ name: "seo", type: "seo", group: "meta" }),
+  ],
+  orderings: [
+    { title: "Sort order", name: "orderRank", by: [{ field: "orderRank", direction: "asc" }] },
+    { title: "Year, newest", name: "yearDesc", by: [{ field: "year", direction: "desc" }] },
+  ],
+  preview: {
+    select: {
+      title: "title",
+      client: "client.name",
+      year: "year",
+      media: "heroMedia.image.asset",
+      placeholder: "placeholder",
+    },
+    prepare: ({ title, client, year, media, placeholder }) => ({
+      title: todoTitle(title, placeholder),
+      subtitle: [client, year].filter(Boolean).join(" · "),
+      media,
+    }),
+  },
+});

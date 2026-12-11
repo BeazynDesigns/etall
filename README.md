@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# beazyn.com
 
-## Getting Started
+Brand and technology studio site for Beazyn. The brief, the decisions log and the phase plan live in [docs/BRIEF.md](docs/BRIEF.md).
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local     # fill in what you have; everything optional degrades gracefully
+npm install
+npm run dev                    # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `NEXT_PUBLIC_DEMO_CONTENT=1` locally to see every page with clearly badged sample content. Never set it in production.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content (Sanity)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Studio: `/studio-admin` (needs `NEXT_PUBLIC_SANITY_PROJECT_ID`).
+- First load: `npm run seed:import` imports settings, Beazify products and placeholder entries.
+- Placeholders never show on the site. Open **Needs content** in the Studio, fill an entry in, switch off "This is a placeholder", publish.
+- Webhook: `POST /api/revalidate` with projection `{_id, _type, "slug": slug.current}` and secret `SANITY_REVALIDATE_SECRET`. On publish it refreshes pages, re-indexes Signal and drafts missing TL;DRs.
+- Schema changes: `npm run sanity:typegen` regenerates `lib/sanity/types.ts`.
 
-## Learn More
+## Signal (AI)
 
-To learn more about Next.js, take a look at the following resources:
+- Claude via the official Anthropic SDK: Opus 5.5 (brief builder, Brand Spark) and Haiku 5.5 (concierge, TL;DRs), with server-side refusal fallbacks on Opus.
+- Without `ANTHROPIC_API_KEY`, every AI surface explains itself and offers the forms and email.
+- Guardrails: zod on every input and tool call, rate limits (Upstash), Turnstile on Brand Spark, daily spend cap, anonymised logs, consent before first use.
+- Before shipping prompt changes: `npm run eval:signal` (30 cases, needs a running server and a key; costs a few cents).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Data
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Run [supabase/schema.sql](supabase/schema.sql) in Supabase for leads, Brand Spark results, AI logs and usage. Row Level Security is on; only the server writes.
 
-## Deploy on Vercel
+## Quality gates
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Command                                            | What it checks                                                                                                                              |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run check`                                    | TypeScript, ESLint, Prettier, Vitest                                                                                                        |
+| `npm run test:e2e`                                 | Playwright at 360 / 375 / 768 / 1440: WCAG 2.2 AA on every template, flows, redirects, headers, keyboard, reduced motion, visual regression |
+| `npm run build && npm run lhci`                    | Lighthouse mobile, 95+ on all four categories                                                                                               |
+| `npx lhci collect --config=lighthouserc.full.json` | Lighthouse on every template                                                                                                                |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+CI runs all of this on every pull request (`.github/workflows/ci.yml`).

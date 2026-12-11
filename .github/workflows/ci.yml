@@ -1,0 +1,57 @@
+# Quality gates (brief §11, §13): types, lint, format, unit, build, e2e + axe, Lighthouse, Signal eval.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Tests exercise every template with design-preview content.
+      NEXT_PUBLIC_DEMO_CONTENT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium
+      - name: E2E (axe, keyboard, reduced motion, flows) at 360/375/768/1440
+        run: npm run test:e2e
+      - name: Lighthouse (mobile, 95+ on all four)
+        run: npm run lhci
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+
+  signal-eval:
+    # Only when prompts or AI code change, and only with a key configured.
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: changed
+        run: echo "ai=$(git diff --name-only origin/${{ github.base_ref }}...HEAD | grep -cE '^(lib/ai|app/api/ai|evals)/' || true)" >> "$GITHUB_OUTPUT"
+      - if: steps.changed.outputs.ai != '0' && env.ANTHROPIC_API_KEY != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - if: steps.changed.outputs.ai != '0' && env.ANTHROPIC_API_KEY != ''
+        run: |
+          npm ci
+          npm run build
+          (npx next start -p 3000 &) && sleep 5
+          npm run eval:signal

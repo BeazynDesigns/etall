@@ -1,0 +1,23 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "npx next start -p 3200",
+      "startServerReadyPattern": "Ready",
+      "numberOfRuns": 1,
+      "url": [
+        "http://localhost:3200/",
+        "http://localhost:3200/work",
+        "http://localhost:3200/work/hallelujah-challenge",
+        "http://localhost:3200/services",
+        "http://localhost:3200/services/make",
+        "http://localhost:3200/studio",
+        "http://localhost:3200/insights",
+        "http://localhost:3200/insights/designing-for-african-mobile-users",
+        "http://localhost:3200/make",
+        "http://localhost:3200/start",
+        "http://localhost:3200/contact"
+      ],
+      "settings": { "onlyCategories": ["performance", "accessibility", "best-practices", "seo"] }
+    }
+  }
+}
