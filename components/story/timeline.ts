@@ -60,18 +60,20 @@ export function timeline(p: number) {
 /** How visible each copy panel is (-1 intro, 0..4 chapters, 5 outro), with a little drift. */
 export function panel(p: number, i: number) {
   if (i < 0) {
-    const k = clamp01(1 - p / (INTRO * 0.9));
-    return { o: k, y: (1 - k) * -40 };
+    const k = clamp01(1 - p / (INTRO * 0.75));
+    return { o: k ** 1.5, y: (1 - k) * -24 };
   }
   if (i >= CHAPTER_COUNT) {
     const k = clamp01((p - (OUTRO + 0.45 * OUT)) / (0.25 * OUT));
     return { o: k, y: (1 - k) * 40 };
   }
+  // In once the camera has settled, out quickly before the next shot: two panels are never
+  // visible together, and no copy lingers while the next sketch moves under it.
   const u = (p - start(i)) / CH;
-  const fadeIn = clamp01((u - 0.1) / 0.16);
-  const fadeOut = clamp01((0.98 - u) / 0.12);
-  const o = Math.min(fadeIn, fadeOut);
-  return { o, y: u < 0.5 ? (1 - fadeIn) * 40 : (1 - fadeOut) * -40 };
+  const fadeIn = clamp01((u - 0.14) / 0.14);
+  const fadeOut = clamp01((0.94 - u) / 0.08);
+  const o = Math.min(fadeIn, fadeOut) ** 1.5;
+  return { o, y: u < 0.5 ? (1 - fadeIn) * 32 : (1 - fadeOut) * -24 };
 }
 
 /** Which rail item is current. */

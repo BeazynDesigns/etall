@@ -40,6 +40,7 @@ export default async function CareersPage() {
         ]}
       />
       <PageHeader
+        icons={["mark", "plus", "phone"]}
         label="Studio · Careers"
         title={
           <>

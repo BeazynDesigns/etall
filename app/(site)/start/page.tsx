@@ -26,6 +26,7 @@ export default async function StartPage() {
         ])}
       />
       <PageHeader
+        icons={["plus", "bulb", "chat"]}
         label="Start a project"
         title={
           <>

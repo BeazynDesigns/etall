@@ -29,6 +29,7 @@ export default async function ServicesPage() {
         ])}
       />
       <PageHeader
+        icons={["brand", "digital", "ai", "growth", "make"]}
         label="Services"
         title={
           <>
@@ -36,7 +37,7 @@ export default async function ServicesPage() {
             <em className="text-muted not-italic">hold.</em>
           </>
         }
-        lead="Five services, one team. Start with the one you need; we carry the same idea into the rest."
+        lead="Five services, one team, and a fixed quote before we start."
       />
       {services.length > 0 ? (
         <ol className="container-site flex flex-col gap-3 md:gap-0 md:border-t md:border-rule">
@@ -45,6 +46,7 @@ export default async function ServicesPage() {
               <Reveal>
                 <Link
                   href={`/services/${s.slug}`}
+                  data-morph={s.slug}
                   className={cn(
                     "group grid pressable gap-6 rounded-surface p-5 md:grid-cols-12 md:gap-(--gutter) md:border-b md:border-rule md:px-0 md:py-14 [&:active]:md:scale-100",
                     s.poweredByBeazify
@@ -72,15 +74,12 @@ export default async function ServicesPage() {
                     </span>
                   </span>
                   <ul className="flex flex-col gap-1.5 text-body md:col-span-4">
-                    {s.deliverables.slice(0, 5).map((d) => (
+                    {s.deliverables.slice(0, 3).map((d) => (
                       <li key={d}>{d}</li>
                     ))}
                   </ul>
                   <span className="flex flex-col gap-1 text-small md:col-span-2 md:text-right">
                     {s.timeline && <span>{s.timeline}</span>}
-                    <span className={s.poweredByBeazify ? "text-beazify-ink/70" : "text-muted"}>
-                      Fixed quote before we start
-                    </span>
                     <span
                       aria-hidden="true"
                       className="mt-2 text-h3 transition-transform group-hover:translate-x-1"

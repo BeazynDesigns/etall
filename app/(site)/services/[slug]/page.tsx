@@ -7,6 +7,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { FaqList } from "@/components/page/FaqList";
 import { AppsSection } from "@/components/sections/AppsSection";
 import { NextStep } from "@/components/page/NextStep";
+import { SERVICE_ICONS } from "@/components/morph/icons";
 import { PageHeader } from "@/components/page/PageHeader";
 import { ProcessSteps } from "@/components/page/ProcessSteps";
 import { Button } from "@/components/ui/Button";
@@ -61,6 +62,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         ]}
       />
       <PageHeader
+        icons={SERVICE_ICONS[s.slug] ?? ["plus"]}
         label={s.poweredByBeazify ? "Services · powered by Beazify" : "Services"}
         title={s.title}
         lead={s.promise}

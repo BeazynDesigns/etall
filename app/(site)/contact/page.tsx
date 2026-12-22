@@ -32,6 +32,7 @@ export default async function ContactPage() {
         ])}
       />
       <PageHeader
+        icons={["chat", "mail", "phone"]}
         label="Contact"
         title={
           <>

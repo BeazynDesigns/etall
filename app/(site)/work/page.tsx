@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageTransition } from "@/components/motion/PageTransition";
+import { IconMorph } from "@/components/morph/IconMorph";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { WorkCard } from "@/components/work/WorkCard";
@@ -35,6 +36,7 @@ export default async function WorkPage() {
               Things we&apos;ve made <em className="text-muted not-italic">real.</em>
             </>
           }
+          aside={<IconMorph icons={["grid", "brand", "digital", "make"]} className="mx-auto w-52 lg:w-64" />}
         />
         <div className="mt-12 md:mt-20">
           {work.length ? (

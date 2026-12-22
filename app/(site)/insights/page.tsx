@@ -31,6 +31,7 @@ export default async function InsightsPage() {
         ])}
       />
       <PageHeader
+        icons={["bulb", "eye", "chat"]}
         label="Insights"
         title={
           <>

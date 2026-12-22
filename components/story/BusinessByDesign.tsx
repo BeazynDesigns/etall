@@ -11,36 +11,11 @@ import { CHAPTER_COUNT, current, panel, panelAt } from "./timeline";
 const DrawingScene = dynamic(() => import("./DrawingScene"), { ssr: false });
 
 const CHAPTERS = [
-  {
-    label: "Design",
-    title: "Every business starts as a sketch.",
-    body: "We find the shape of the idea before anything is built: the research, the system, the grid that holds it all together.",
-    tags: ["Research", "UX and UI", "Art direction"],
-  },
-  {
-    label: "Brand",
-    title: "Then it gets a face.",
-    body: "An identity, a voice and packaging that people remember, and trust on sight.",
-    tags: ["Identity", "Packaging", "Voice"],
-  },
-  {
-    label: "Structure",
-    title: "Structure lets it grow.",
-    body: "Strategy, sitemaps and systems that still hold up when the business doubles.",
-    tags: ["Strategy", "Sitemaps", "Systems"],
-  },
-  {
-    label: "Exposure",
-    title: "Exposure gets it seen.",
-    body: "Campaigns, content, billboards and launches that reach the right people, again and again.",
-    tags: ["Campaigns", "Content", "Media and OOH"],
-  },
-  {
-    label: "Technology",
-    title: "Technology makes it work.",
-    body: "Websites, apps and platforms built to carry the business, day after day.",
-    tags: ["Websites", "Mobile apps", "Platforms"],
-  },
+  { label: "Design", title: "Every business starts as a sketch.", body: "We find the shape of the idea before anything is built." },
+  { label: "Brand", title: "Then it gets a face.", body: "An identity people remember, and trust on sight." },
+  { label: "Structure", title: "Structure lets it grow.", body: "Strategy and systems that hold when the business doubles." },
+  { label: "Exposure", title: "Exposure gets it seen.", body: "Campaigns and content that reach the right people." },
+  { label: "Technology", title: "Technology makes it work.", body: "Websites, apps and platforms that carry the business." },
 ] as const;
 
 /** Can this device draw the scene? (Software renderers would crawl, so they get the copy only.) */
@@ -96,7 +71,7 @@ export function BusinessByDesign() {
         node.style.transform = `translate3d(0, ${y}px, 0)`;
         node.style.visibility = o < 0.01 ? "hidden" : "visible";
       });
-      if (railFill.current) railFill.current.style.transform = `scaleY(${p})`;
+      if (railFill.current) railFill.current.style.transform = `scaleX(${p})`;
       // Keep the site header dark while the (dark) story is under it.
       const under = r.top < 72 && r.bottom > 72;
       if (under !== overHeader) {
@@ -167,9 +142,8 @@ export function BusinessByDesign() {
                 <br />
                 <em className="text-signal not-italic">+</em> Design.
               </h1>
-              <p className="mt-6 max-w-lg text-lead text-white/65">
-                Our name is two words drawn together. Everything we make for you starts the same way: as a line on a
-                page.
+              <p className="mt-6 max-w-md text-lead text-white/65">
+                Two words, drawn together. Everything we make starts as a line on a page.
               </p>
               <p className="mt-10 flex items-center gap-3 label-mono text-white/45">
                 <span className="relative block h-8 w-px overflow-hidden bg-white/15">
@@ -196,13 +170,6 @@ export function BusinessByDesign() {
                 </p>
                 <h2 className="mt-5 text-h1">{c.title}</h2>
                 <p className="mt-5 max-w-md text-lead text-white/65">{c.body}</p>
-                <ul className="mt-7 flex flex-wrap gap-2">
-                  {c.tags.map((t) => (
-                    <li key={t} className="rounded-full border border-white/15 px-3.5 py-1.5 text-small text-white/75">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
               </div>
             ))}
 
@@ -219,7 +186,7 @@ export function BusinessByDesign() {
                 Business <em className="text-signal not-italic">+</em> Design.
               </h2>
               <p className="mt-6 max-w-md text-lead text-white/65">
-                That&apos;s the whole idea, in five lines. Let&apos;s draw yours.
+                Five lines, one idea. Let&apos;s draw yours.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Button href={START_HREF} size="lg">
@@ -231,15 +198,15 @@ export function BusinessByDesign() {
               </div>
             </div>
 
-            {/* Chapter rail */}
+            {/* Chapter rail: a slim strip along the bottom, clear of the drawing and the copy. */}
             <nav
               aria-label="Chapters"
-              className="pointer-events-auto absolute top-1/2 right-0 hidden -translate-y-1/2 lg:flex lg:gap-5"
+              className="pointer-events-auto absolute bottom-8 left-0 hidden w-[min(34rem,45%)] flex-col gap-4 lg:flex [@media(max-height:700px)]:hidden"
             >
-              <span aria-hidden="true" className="relative w-px bg-white/12">
-                <span ref={railFill} className="absolute inset-0 origin-top scale-y-0 bg-white/60" />
+              <span aria-hidden="true" className="relative h-px bg-white/12">
+                <span ref={railFill} className="absolute inset-0 origin-left scale-x-0 bg-white/60" />
               </span>
-              <ol className="flex flex-col gap-4">
+              <ol className="flex justify-between gap-4">
                 {CHAPTERS.map((c, i) => (
                   <li key={c.label}>
                     <button
@@ -247,7 +214,7 @@ export function BusinessByDesign() {
                       onClick={() => goTo(i)}
                       aria-current={active === i ? "step" : undefined}
                       className={cn(
-                        "flex items-center gap-3 label-mono transition-colors duration-500",
+                        "flex items-center gap-2 label-mono transition-colors duration-500",
                         active === i ? "text-white" : "text-white/35 hover:text-white/70",
                       )}
                     >

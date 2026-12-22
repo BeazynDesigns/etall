@@ -32,6 +32,7 @@ export default async function MakePage() {
         ])}
       />
       <PageHeader
+        icons={["shirt", "make", "printer"]}
         label="Make · powered by Beazify"
         title={
           <>

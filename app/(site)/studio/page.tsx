@@ -50,6 +50,7 @@ export default async function StudioPage() {
         ])}
       />
       <PageHeader
+        icons={["mark", "plus", "bulb"]}
         label="Studio · Lagos"
         title={
           <>
@@ -61,7 +62,7 @@ export default async function StudioPage() {
       {studio.intro.length > 0 && (
         <section aria-label="Our story" className="grid-site items-start gap-y-10 pb-section">
           <div className="col-span-full flex flex-col gap-5 text-lead lg:col-span-6">
-            {studio.intro.map((p, i) => (
+            {studio.intro.slice(0, 2).map((p, i) => (
               <p key={i} className={i ? "text-muted" : undefined}>
                 {p}
               </p>

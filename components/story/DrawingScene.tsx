@@ -613,7 +613,7 @@ export default function DrawingScene({
     const introDelay = document.querySelector(".intro:not([data-skip])") ? 2.4 : 0.5;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(INK, 1);
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -807,8 +807,9 @@ export default function DrawingScene({
     };
     const overview = () => {
       const portrait = camera.aspect < 1;
-      const target = new THREE.Vector3(portrait ? 0 : -6.2, 0, portrait ? 3.5 : 0.8);
-      return { pos: target.clone().add(new THREE.Vector3(0, portrait ? 64 : 27, portrait ? 21 : 12)), target };
+      // Tall screens: aim below the table so the finished drawing sits in the top half, clear of the copy.
+      const target = new THREE.Vector3(portrait ? 0 : -6.2, 0, portrait ? 10 : 0.8);
+      return { pos: target.clone().add(new THREE.Vector3(0, portrait ? 70 : 27, portrait ? 22 : 12)), target };
     };
     const camPos = new THREE.Vector3();
     const camTarget = new THREE.Vector3();
