@@ -98,8 +98,12 @@ export function CaseStudyBlocks({ blocks }: { blocks: SolutionBlock[] }) {
                 <figure className="flex flex-col gap-6 rounded-surface bg-surface px-5 py-10 md:p-16">
                   <div
                     className={cn(
-                      "flex items-end justify-center gap-4 md:gap-10",
-                      b.device === "phone" && "scrollbar-none overflow-x-auto",
+                      "flex items-end gap-4 md:gap-10",
+                      // Phones scroll sideways on small screens, so they start at the left edge (a centred
+                      // overflow cannot be scrolled to); pt gives room for the raised middle phone.
+                      b.device === "phone"
+                        ? "scrollbar-none justify-start overflow-x-auto md:justify-center md:pt-10"
+                        : "justify-center",
                     )}
                     tabIndex={b.device === "phone" ? 0 : undefined}
                     role={b.device === "phone" ? "group" : undefined}

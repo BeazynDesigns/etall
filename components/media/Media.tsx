@@ -120,9 +120,10 @@ export function MediaFill({
   return (
     <>
       <Picture image={media.image} sizes={sizes} priority={priority} className={className} />
-      {media.muxPlaybackId && (
+      {(media.muxPlaybackId || media.video) && (
         <LoopVideo
           playbackId={media.muxPlaybackId}
+          src={media.video}
           label={media.image.alt}
           className={cn("absolute inset-0 size-full object-cover", className)}
         />

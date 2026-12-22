@@ -58,6 +58,14 @@ const full = (image: Img): SolutionBlock => ({ _type: "imageBlock", _key: key(),
 const wide = (image: Img): SolutionBlock => ({ _type: "imageBlock", _key: key(), image, width: "wide" });
 const inset = (image: Img): SolutionBlock => ({ _type: "imageBlock", _key: key(), image, width: "inset" });
 const pair = (left: Img, right: Img): SolutionBlock => ({ _type: "imagePair", _key: key(), left, right });
+/** A screen recording of the live site (scripts/case-captures), over its poster frame. */
+const clip = (name: string) => `/media/work/mdb-luxury/${name}.mp4`;
+const film = (name: "hero" | "build" | "atelier" | "rail" | "concierge", caption: string): SolutionBlock => ({
+  _type: "videoBlock",
+  _key: key(),
+  media: { image: photo(W["mdb-luxury"][name], caption), video: clip(name) },
+  caption,
+});
 
 type Entry = Omit<CaseStudy, "services" | "process" | "results" | "challenge" | "next"> & {
   featured?: boolean;
@@ -65,6 +73,70 @@ type Entry = Omit<CaseStudy, "services" | "process" | "results" | "challenge" | 
 };
 
 const ENTRIES: Entry[] = [
+  {
+    slug: "mdb-luxury",
+    title: "A luxury house you can unwrap online",
+    client: "Maison De Bethany (MDB Luxury)",
+    disciplines: ["web", "ai"],
+    industry: "retail",
+    featured: true,
+    media: {
+      image: photo(
+        W["mdb-luxury"].cover,
+        "The MDB Luxury home page: a full-screen slider of bespoke shopping, fashion sourcing, gifting and concierge",
+      ),
+      video: clip("cover"),
+    },
+    snapshot: {
+      challenge:
+        "Bring a UK and Nigeria luxury gifting and concierge house online with the same care it puts into a hamper.",
+      whatWeDid:
+        "A rebuilt website with a scroll-built gift, a 3D hamper atelier, a sideways services rail, an AI concierge and WhatsApp.",
+      result: "Every service, hamper and collection in one place, with an enquiry one tap away.",
+    },
+    solution: [
+      text(
+        "Scope",
+        "Design and development of the MDB Luxury website by Maison De Bethany: home, hampers, corporate gifting, concierge, collections and the maison, plus Bethany, an AI concierge, and WhatsApp on every page.",
+        "The clips below are recorded from the site itself: real scrolling, real clicks, nothing rendered after the fact.",
+      ),
+      film("hero", "The opening slider: four services, each with its own scene, a magnetic call to action and a custom cursor."),
+      text(
+        "Built to impress",
+        "The first scroll builds the gift. Behind scaffolding and a crane, a crew of tiny workers raise an MDB parcel stacked with gifts, while a counter runs from 0 to 100% and the line settles: Gifts that build lasting impressions.",
+      ),
+      film("build", "Scroll drives the build, from “Laying foundations” to “Topped out”."),
+      text(
+        "The atelier",
+        "Watch a hamper come together: a real-time 3D hamper that packs itself as you scroll, from the case and the selection to sealed, ribbon and bow, and ready to leave in awe. Visitors choose the finish of the case and the colour of the ribbon, then drag to turn it.",
+      ),
+      film("atelier", "Scroll to pack, pick a finish and a ribbon, drag to turn."),
+      text(
+        "Six ways to indulge",
+        "The services run sideways in a pinned rail, so a vertical scroll turns into a slow walk past each one.",
+      ),
+      film("rail", "The pinned services rail, moved by an ordinary scroll."),
+      text(
+        "Bethany, the concierge",
+        "An AI concierge sits beside WhatsApp on every page. Ask it for a hamper, a corporate order or a sourcing request, and it answers in the house's voice and points to the right next step.",
+      ),
+      film("concierge", "Asking Bethany to curate a corporate hamper."),
+      {
+        _type: "deviceMockup",
+        _key: key(),
+        device: "phone",
+        screens: [
+          photo(W["mdb-luxury"]["mobile-hero"], "MDB Luxury on a phone: the opening slider"),
+          photo(W["mdb-luxury"]["mobile-build"], "MDB Luxury on a phone: the gift being built"),
+          photo(W["mdb-luxury"]["mobile-concierge"], "MDB Luxury on a phone: Bethany, the AI concierge"),
+        ],
+        caption: "The same experience, rebuilt for the phone.",
+      },
+      wide(staged(W["mdb-luxury"]["page-hampers"], "The MDB Luxury hampers page", "dark")),
+      wide(staged(W["mdb-luxury"]["page-corporate"], "The MDB Luxury corporate gifting page", "dark")),
+    ],
+    credits: [{ name: "Beazyn", role: "Web design and development, AI concierge" }],
+  },
   {
     slug: "hallelujah-challenge",
     title: "An altar of praise, in every pocket",

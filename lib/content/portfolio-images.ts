@@ -26,6 +26,17 @@ import i_merchandise__starter_kit from "@/assets/work/merchandise/starter-kit.we
 import i_mixengen__dashboard from "@/assets/work/mixengen/dashboard.webp";
 import i_movie_and_album_art__posters_wide from "@/assets/work/movie-and-album-art/posters-wide.webp";
 import i_movie_and_album_art__posters from "@/assets/work/movie-and-album-art/posters.webp";
+import i_mdb_luxury__atelier from "@/assets/work/mdb-luxury/atelier.webp";
+import i_mdb_luxury__build from "@/assets/work/mdb-luxury/build.webp";
+import i_mdb_luxury__concierge from "@/assets/work/mdb-luxury/concierge.webp";
+import i_mdb_luxury__cover from "@/assets/work/mdb-luxury/cover.webp";
+import i_mdb_luxury__hero from "@/assets/work/mdb-luxury/hero.webp";
+import i_mdb_luxury__mobile_build from "@/assets/work/mdb-luxury/mobile-build.webp";
+import i_mdb_luxury__mobile_concierge from "@/assets/work/mdb-luxury/mobile-concierge.webp";
+import i_mdb_luxury__mobile_hero from "@/assets/work/mdb-luxury/mobile-hero.webp";
+import i_mdb_luxury__page_corporate from "@/assets/work/mdb-luxury/page-corporate.webp";
+import i_mdb_luxury__page_hampers from "@/assets/work/mdb-luxury/page-hampers.webp";
+import i_mdb_luxury__rail from "@/assets/work/mdb-luxury/rail.webp";
 import i_mtn_experience_centre__render from "@/assets/work/mtn-experience-centre/render.webp";
 import i_music_banq__app from "@/assets/work/music-banq/app.webp";
 import i_music_promotion__campaign from "@/assets/work/music-promotion/campaign.webp";
@@ -114,6 +125,19 @@ export const W = {
   "movie-and-album-art": {
     "posters-wide": i_movie_and_album_art__posters_wide,
     posters: i_movie_and_album_art__posters,
+  },
+  "mdb-luxury": {
+    atelier: i_mdb_luxury__atelier,
+    build: i_mdb_luxury__build,
+    concierge: i_mdb_luxury__concierge,
+    cover: i_mdb_luxury__cover,
+    hero: i_mdb_luxury__hero,
+    "mobile-build": i_mdb_luxury__mobile_build,
+    "mobile-concierge": i_mdb_luxury__mobile_concierge,
+    "mobile-hero": i_mdb_luxury__mobile_hero,
+    "page-corporate": i_mdb_luxury__page_corporate,
+    "page-hampers": i_mdb_luxury__page_hampers,
+    rail: i_mdb_luxury__rail,
   },
   "mtn-experience-centre": {
     render: i_mtn_experience_centre__render,

@@ -29,7 +29,8 @@ export type Img = {
   lqip?: string;
   art?: Art;
 };
-export type Media = { image: Img; muxPlaybackId?: string; hasSpeech?: boolean };
+/** `video` is a local MP4 under /public, for clips that are not on Mux. */
+export type Media = { image: Img; muxPlaybackId?: string; video?: string; hasSpeech?: boolean };
 export type Stat = { value: string; label: string };
 export type Link = { label: string; href: string };
 
