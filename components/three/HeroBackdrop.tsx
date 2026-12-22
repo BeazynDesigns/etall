@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils/cn";
 const SignalRibbon = dynamic(() => import("./SignalRibbon"), { ssr: false });
 
 /** Can this device afford the WebGL ribbon? (brief §8: skip on Save-Data or deviceMemory < 4) */
-function canRunWebGL() {
+export function canRunWebGL() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
   if (nav.connection?.saveData) return false;

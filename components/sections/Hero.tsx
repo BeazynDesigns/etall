@@ -1,11 +1,13 @@
 import { SplitLines } from "@/components/motion/SplitLines";
 import { HeroBackdrop } from "@/components/three/HeroBackdrop";
 import { Button } from "@/components/ui/Button";
+import { HeroKey } from "./HeroKey";
 import { START_HREF } from "@/lib/site";
 
 /**
  * Home hero (brief §5.1): a dark chapter (Apple-style) over the signal ribbon, then the page
- * turns light. Headline, one-line promise, two CTAs, and three proof points.
+ * turns light. A key whose bow is the "b" points into a keyhole of real work (Brand, Exposure,
+ * Technology); headline, one-line promise and two CTAs.
  */
 export function Hero({ headline, tagline }: { headline: string; tagline: string }) {
   // Set one word in the signal gradient: "screen" if present, else the last word.
@@ -22,13 +24,16 @@ export function Hero({ headline, tagline }: { headline: string; tagline: string 
 
   return (
     <section aria-label="Introduction" className="theme-ink relative isolate min-h-svh overflow-hidden">
-      <HeroBackdrop />
-      <div className="hero-out relative grid-site min-h-svh content-end gap-y-8 pt-[calc(var(--safe-top)+6rem)] pb-[calc(var(--safe-bottom)+8rem)] md:pb-24">
+      <div className="hk-calm absolute inset-0 opacity-55">
+        <HeroBackdrop />
+      </div>
+      <HeroKey />
+      <div className="hero-out hk-content relative grid-site min-h-svh content-end gap-y-8 pt-[calc(var(--safe-top)+6rem)] pb-[calc(var(--safe-bottom)+8rem)] md:pb-24">
         <p className="col-span-full flex items-center gap-2 label-mono text-muted">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-signal" />
-          Brand and technology studio, Lagos
+          Brand · Exposure · Technology
         </p>
-        <SplitLines as="h1" onView={false} className="col-span-full text-display">
+        <SplitLines as="h1" onView={false} className="col-span-full text-display lg:col-span-9">
           {before}
           <em className="text-signal not-italic">
             {headline.slice(before.length, before.length + accent.length)}
@@ -46,17 +51,6 @@ export function Hero({ headline, tagline }: { headline: string; tagline: string 
             </Button>
           </div>
         </div>
-        <ul
-          aria-label="What we do"
-          className="col-span-full flex flex-wrap gap-x-8 gap-y-2 text-small text-muted lg:col-span-5 lg:col-start-8 lg:justify-end lg:self-end"
-        >
-          {["Brand", "Websites & apps", "Campaigns", "Print & merch"].map((x) => (
-            <li key={x} className="flex items-center gap-2">
-              <span aria-hidden="true" className="size-1 rounded-full bg-signal" />
-              {x}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

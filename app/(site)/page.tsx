@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Intro } from "@/components/motion/Intro";
+import { BusinessByDesign } from "@/components/story/BusinessByDesign";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { FaqList } from "@/components/page/FaqList";
 import { AppsSection } from "@/components/sections/AppsSection";
 import { AskTeaser } from "@/components/sections/AskTeaser";
 import { ClientStrip } from "@/components/sections/ClientStrip";
-import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Journey } from "@/components/sections/Journey";
 import { Proof } from "@/components/sections/Proof";
@@ -18,25 +18,21 @@ import {
   getClientLogos,
   getFeaturedWork,
   getGeneralFaqs,
-  getHeroHeadline,
   getServices,
   getShowreel,
   getStats,
   getTestimonials,
 } from "@/lib/content";
-import { getSettings } from "@/lib/content/settings";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /**
- * Home. A short, Apple-style story: who we are (dark hero), who trusts us, the work, what we
+ * Home. A short, Apple-style story: who we are (the hand-drawn "Business + Design" story), who trusts us, the work, what we
  * make, how we make it (dark chapter), how working with us goes, then answers and a way in.
  * Every section hides itself when it has no real content.
  */
 export default async function HomePage() {
-  const [settings, headline, reel, work, services, clients, stats, testimonials, faqs] = await Promise.all([
-    getSettings(),
-    getHeroHeadline(),
+  const [reel, work, services, clients, stats, testimonials, faqs] = await Promise.all([
     getShowreel(),
     getFeaturedWork(),
     getServices(),
@@ -49,7 +45,8 @@ export default async function HomePage() {
   return (
     <PageTransition>
       <Intro />
-      <Hero headline={headline ?? "Brands, apps and things you can hold."} tagline={settings.tagline} />
+      {/* The story: Beazyn = business + design, drawn by hand (scroll-scrubbed 3D). */}
+      <BusinessByDesign />
       <ClientStrip clients={clients} />
       {/* A reel set in the CMS (Mux) wins; otherwise the Remotion-rendered one in /public/media. */}
       {reel ? <Showreel playbackId={reel} /> : <LocalShowreel />}

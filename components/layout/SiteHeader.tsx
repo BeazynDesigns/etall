@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { LagosClock } from "@/components/os/LagosClock";
 import { Button } from "@/components/ui/Button";
@@ -23,7 +23,14 @@ export function SiteHeader({ contact }: { contact: MenuContact }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { direction, atTop } = useScrollDirection();
   const hidden = direction === "down" && !menuOpen;
-  const overDarkHero = pathname === "/" && atTop;
+  // Dark over the home page's story (it says when it is under the header), else at the top of home.
+  const [overStory, setOverStory] = useState(false);
+  useEffect(() => {
+    const on = (e: Event) => setOverStory(Boolean((e as CustomEvent<boolean>).detail));
+    window.addEventListener("bz-story", on);
+    return () => window.removeEventListener("bz-story", on);
+  }, []);
+  const overDarkHero = pathname === "/" && (atTop || overStory);
 
   return (
     <>

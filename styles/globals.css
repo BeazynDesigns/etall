@@ -1287,3 +1287,329 @@ html:has(.intro:not([data-skip])) .rise {
     border-radius: 48px;
   }
 }
+
+/* ------------------------------------------------------------------ hero key (HeroKey.tsx)
+   A key whose bow is the "b" assembles itself and points into a keyhole of real work.
+   --hk-d is the start: right away, or after the first-visit intro portal. */
+.hk-key-pos,
+.hk-hole-pos {
+  --hk-d: 0.25s;
+}
+html:has(.intro:not([data-skip])) .hk-key-pos,
+html:has(.intro:not([data-skip])) .hk-hole-pos {
+  --hk-d: 1.7s;
+}
+/* Key geometry in units of the keyhole height --hk-h: width .75h; its tip (97.8% 65.4% of the
+   key box) lands just inside the hole's round head, then the key turns about that tip. */
+.hk-key-pos {
+  width: calc(var(--hk-h) * 0.75);
+  left: calc(var(--hk-h) * -0.671);
+  top: calc(var(--hk-h) * 0.06);
+  aspect-ratio: 1820 / 780;
+}
+.hk-glow {
+  position: absolute;
+  inset: 12% 20% 18% 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(213 31 118 / 0.45), rgb(252 170 29 / 0.12) 60%, transparent);
+  filter: blur(50px);
+}
+.hk-tilt {
+  position: absolute;
+  inset: 0;
+  transform: perspective(1400px) rotateX(var(--hk-rx, 0deg)) rotateY(var(--hk-ry, 0deg));
+  transition: transform 900ms var(--ease-out-expo);
+}
+.hk-float {
+  position: absolute;
+  inset: 0;
+  transform-origin: 97.8% 65.4%;
+  transform: rotate(var(--hk-angle));
+}
+.hk-svg {
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.55));
+}
+.hk-bow-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 0;
+}
+.hk-hole-pos {
+  --hk-h: min(50svh, 34vw);
+  --hk-angle: 25deg;
+  right: 6vw;
+  top: max(calc(var(--safe-top, 0px) + 8.5rem), 23svh);
+  height: var(--hk-h);
+}
+.hk-hole {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 200 / 320;
+}
+.hk-turn {
+  transform-origin: 97.8% 65.4%;
+}
+/* The 3D key's canvas (see K3D in HeroKey.tsx). */
+.hk-key3d {
+  left: calc(var(--hk-h) * -1.15);
+  top: calc(var(--hk-h) * -0.45);
+  width: calc(var(--hk-h) * 1.4);
+  height: calc(var(--hk-h) * 1.1);
+}
+.hk-flare {
+  position: absolute;
+  inset: -14% -30% 30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(252 170 29 / 0.5), rgb(213 31 118 / 0.28) 55%, transparent);
+  filter: blur(40px);
+  opacity: 0.35;
+}
+.hk-mask {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 320' preserveAspectRatio='none'%3E%3Cpath d='M100 0a92 92 0 0 1 46 171.7L178 320H22l32-148.3A92 92 0 0 1 100 0z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 320' preserveAspectRatio='none'%3E%3Cpath d='M100 0a92 92 0 0 1 46 171.7L178 320H22l32-148.3A92 92 0 0 1 100 0z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.hk-slide {
+  opacity: 0;
+  transition: opacity 1100ms var(--ease-in-out);
+}
+.hk-slide.is-on {
+  opacity: 1;
+}
+/* The ribbon steps back behind the keyhole so the work reads first. */
+@media (min-width: 1024px) {
+  .hk-calm {
+    -webkit-mask-image: radial-gradient(42% 60% at 81% 45%, transparent 35%, #000 85%);
+    mask-image: radial-gradient(42% 60% at 81% 45%, transparent 35%, #000 85%);
+  }
+}
+/* Phones and tablets: a small key-and-keyhole emblem above the headline; the copy starts below it. */
+@media (max-width: 1023px) {
+  .hk-hole-pos {
+    --hk-h: min(17svh, 10rem);
+    --hk-angle: 14deg;
+    right: 5vw;
+    top: calc(var(--safe-top, 0px) + 5.25rem);
+  }
+  .hk-caption {
+    display: none;
+  }
+  .hk-content {
+    padding-top: calc(var(--safe-top, 0px) + 6.25rem + min(17svh, 10rem));
+  }
+}
+/* Too short for both: drop the emblem rather than crowd the copy. */
+@media (max-width: 1023px) and (max-height: 739px) {
+  .hk-hole-pos {
+    display: none;
+  }
+  .hk-content {
+    padding-top: calc(var(--safe-top, 0px) + 6rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. The bow draws itself, then fills (like the intro mark). */
+  .hk-bow-stroke {
+    stroke-dashoffset: 1;
+    opacity: 1;
+    animation:
+      hk-draw 1100ms var(--ease-in-out) var(--hk-d) both,
+      hk-fade-out 500ms ease-out calc(var(--hk-d) + 1100ms) forwards;
+  }
+  .hk-bow-fill {
+    animation: hk-fade-in 600ms ease-out calc(var(--hk-d) + 800ms) both;
+  }
+  .hk-bow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hk-bow-settle 1400ms var(--ease-out-expo) var(--hk-d) both;
+  }
+  /* 2. The collars snap on, the shaft extends, the bit drops. */
+  .hk-collars {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hk-pop 700ms var(--ease-out-expo) calc(var(--hk-d) + 1000ms) both;
+  }
+  .hk-shaft {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: hk-extend 1100ms var(--ease-out-expo) calc(var(--hk-d) + 1100ms) both;
+  }
+  .hk-bit {
+    transform-box: fill-box;
+    transform-origin: top center;
+    animation: hk-drop 700ms var(--ease-out-expo) calc(var(--hk-d) + 1900ms) both;
+  }
+  .hk-glow {
+    animation: hk-fade-in 1600ms ease-out calc(var(--hk-d) + 600ms) both;
+  }
+  /* 3. The key slides toward the lock, then floats. */
+  .hk-key-pos {
+    animation: hk-insert 1600ms var(--ease-out-expo) calc(var(--hk-d) + 1700ms) both;
+  }
+  .hk-float {
+    animation: hk-float 7s ease-in-out calc(var(--hk-d) + 4500ms) infinite;
+  }
+  /* 4. The keyhole opens, dark, while the key travels. */
+  .hk-hole {
+    animation: hk-open 1500ms var(--ease-out-expo) calc(var(--hk-d) + 1200ms) both;
+  }
+  /* 5. The payoff: the key pushes in and turns, the lock gives, light spills out of the
+        keyhole and the work comes up to full colour; then the caption. */
+  .hk-turn {
+    animation: hk-turn 1100ms var(--ease-in-out) calc(var(--hk-d) + 3250ms) both;
+  }
+  .hk-mask {
+    filter: brightness(0.3) saturate(0.4);
+    transition: filter 1000ms ease-out;
+  }
+  .hk-flare,
+  .hk-caption {
+    opacity: 0;
+  }
+  .hk-outline {
+    opacity: 0.3;
+  }
+  [data-unlocked] .hk-mask {
+    filter: none;
+  }
+  [data-unlocked] .hk-flare {
+    animation: hk-flare 1800ms var(--ease-out-expo) both;
+  }
+  [data-unlocked] .hk-outline {
+    animation: hk-outline 1800ms ease-out both;
+  }
+  [data-unlocked] .hk-caption {
+    animation: hk-fade-in 900ms ease-out 350ms both;
+  }
+  .hk-slide.is-on .hk-kb {
+    animation: hk-kenburns 7s var(--ease-out-expo) both;
+  }
+  .hk-client {
+    animation: hk-client 600ms var(--ease-out-expo) both;
+  }
+}
+@keyframes hk-turn {
+  0% {
+    transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg);
+  }
+  25% {
+    transform: perspective(900px) translate3d(1.8%, 0, 0) rotateX(0deg);
+  }
+  62% {
+    transform: perspective(900px) translate3d(1.8%, 0, 0) rotateX(70deg);
+  }
+  100% {
+    transform: perspective(900px) translate3d(1.8%, 0, 0) rotateX(0deg);
+  }
+}
+@keyframes hk-flare {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+}
+@keyframes hk-outline {
+  0% {
+    opacity: 0.3;
+  }
+  25% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgb(252 170 29 / 0.9));
+  }
+}
+@keyframes hk-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hk-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hk-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes hk-bow-settle {
+  from {
+    transform: scale(0.82) rotate(-8deg);
+  }
+}
+@keyframes hk-pop {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+@keyframes hk-extend {
+  from {
+    transform: scaleX(0.001);
+  }
+}
+@keyframes hk-drop {
+  from {
+    transform: scaleY(0.001);
+  }
+}
+@keyframes hk-insert {
+  from {
+    transform: translate3d(-8%, -9%, 0);
+  }
+}
+@keyframes hk-float {
+  0%,
+  100% {
+    transform: rotate(var(--hk-angle));
+  }
+  50% {
+    transform: rotate(calc(var(--hk-angle) - 2deg));
+  }
+}
+@keyframes hk-open {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+    filter: blur(18px);
+  }
+}
+@keyframes hk-kenburns {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.13) translate3d(-1.5%, -1%, 0);
+  }
+}
+@keyframes hk-client {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+/* ------------------------------------------------------------------ /sample scroll cue */
+@media (prefers-reduced-motion: no-preference) {
+  .bbd-cue {
+    animation: bbd-cue 1.8s var(--ease-in-out) infinite;
+  }
+}
+@keyframes bbd-cue {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(200%);
+  }
+}
