@@ -5,7 +5,7 @@
 //   1. In "MDB Luxury": npm run dev            (serves the site at http://localhost:4890)
 //   2. Here:            node scripts/case-captures/mdb-luxury.mjs [clip ...]
 //
-// Writes  public/media/work/mdb-luxury/*.mp4     (H.264, 1600×900, muted loops)
+// Writes  public/media/work/mdb-luxury/*.mp4     (H.264, 1920×1080 from 2× captures, muted loops)
 //         assets/work/mdb-luxury/*.webp          (posters, page stills, phone screens)
 // Needs ffmpeg: set FFMPEG, or it uses the one bundled with ../beazyn-showreel (Remotion).
 import { chromium } from "playwright";
@@ -105,7 +105,7 @@ async function windowCutout(frame, out) {
 const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
 
 async function desktopPage() {
-  const page = await browser.newPage({ viewport: VIEW, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: VIEW, deviceScaleFactor: 2 });
   await page.goto(SITE + "/", { waitUntil: "load" });
   await page.waitForTimeout(2600);
   return page;
@@ -119,7 +119,7 @@ async function record(page, act) {
     frames.push({ data, t: metadata.timestamp });
     await cdp.send("Page.screencastFrameAck", { sessionId }).catch(() => {});
   });
-  await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: VIEW.width, maxHeight: VIEW.height });
+  await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: VIEW.width * 2, maxHeight: VIEW.height * 2 });
   const t0 = Date.now() / 1000;
   await act(page);
   const t1 = Date.now() / 1000;
@@ -154,7 +154,7 @@ async function encode(name, rec, { framed = true, posterAt = 0.35 } = {}) {
       const { data, info } = await img.toBuffer({ resolveWithObject: true });
       buf = sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } });
     }
-    await buf.resize(1600, 900).jpeg({ quality: 92 }).toFile(file(i));
+    await buf.resize(1920, 1080).jpeg({ quality: 93 }).toFile(file(i));
   };
   for (let i = 0; i < frames.length; i += 8)
     await Promise.all(frames.slice(i, i + 8).map((_, j) => one(i + j)));
@@ -169,7 +169,7 @@ async function encode(name, rec, { framed = true, posterAt = 0.35 } = {}) {
   const out = path.join(VIDEO_OUT, `${name}.mp4`);
   ffmpeg([
     "-f", "concat", "-safe", "0", "-i", list, "-r", "30",
-    "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an",
+    "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an",
     out,
   ]);
   await sharp(file(Math.floor(frames.length * posterAt))).webp({ quality: 86 }).toFile(path.join(IMG_OUT, `${name}.webp`));
@@ -211,26 +211,32 @@ const centre = async (page, sel) =>
   }, sel);
 
 const CLIPS = {
-  // The hero: cursor, magnetic call to action, the slider.
+  // The hero: the spotlight follows the cursor, a touch of the magnetic button, then all four
+  // slides, each headline left to settle before the next.
   async hero() {
     const page = await desktopPage();
-    await page.mouse.move(260, 640);
+    // The slider pauses its own timer on focus within: only our clicks change slides.
+    await page.evaluate(() =>
+      document.querySelector("[data-slider]").dispatchEvent(new FocusEvent("focusin", { bubbles: true })),
+    );
+    await page.mouse.move(VIEW.width * 0.82, VIEW.height * 0.3);
     const rec = await record(page, async (p) => {
-      await p.waitForTimeout(700);
+      await p.waitForTimeout(900);
       const cta = await centre(p, ".hero .btn--gold");
-      await glide(p, [260, 640], [cta[0] + 30, cta[1] + 14], 50);
-      await glide(p, [cta[0] + 30, cta[1] + 14], [cta[0] - 12, cta[1] - 4], 30, 30);
-      await p.waitForTimeout(700);
       const next = await centre(p, ".hero__arrow[data-next]");
-      await glide(p, [cta[0] - 12, cta[1] - 4], next, 60);
-      await p.waitForTimeout(300);
-      await p.mouse.click(next[0], next[1]);
-      await p.waitForTimeout(2600);
-      await p.mouse.click(next[0], next[1]);
-      await p.waitForTimeout(2600);
+      await glide(p, [VIEW.width * 0.82, VIEW.height * 0.3], [VIEW.width * 0.6, VIEW.height * 0.42], 60);
+      await glide(p, [VIEW.width * 0.6, VIEW.height * 0.42], [cta[0] + 40, cta[1] + 10], 55);
+      await glide(p, [cta[0] + 40, cta[1] + 10], [cta[0] + 6, cta[1] - 2], 26, 26);
+      await p.waitForTimeout(500);
+      await glide(p, [cta[0] + 6, cta[1] - 2], next, 70);
+      for (let k = 0; k < 3; k++) {
+        await p.waitForTimeout(k ? 300 : 500);
+        await p.mouse.click(next[0], next[1]);
+        await p.waitForTimeout(3900);
+      }
     });
-    await encode("hero", rec, { posterAt: 0.44 });
-    await encode("cover", rec, { framed: false, posterAt: 0.69 });
+    await encode("hero", rec, { posterAt: 0.3 });
+    await encode("cover", rec, { framed: false, posterAt: 0.3 });
     await page.close();
   },
   // The hamper builds itself as you scroll, counting to 100%.
