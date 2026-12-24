@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils/cn";
+import { FESTIVE_OFF_KEY, isFestive } from "@/lib/season";
 import { MORPH_ICONS, type MorphIcon } from "./icons";
 
 /*
@@ -102,7 +103,7 @@ function hasWebGL() {
 }
 
 export function IconMorph({
-  icons,
+  icons: baseIcons,
   interval = 3400,
   tone = "light",
   showLabel = true,
@@ -120,6 +121,13 @@ export function IconMorph({
   const [index, setIndex] = useState(0);
   const [labelOn, setLabelOn] = useState(true);
   const [shown, setShown] = useState(0);
+  // In the festive season every set ends on a snowflake.
+  const [festive, setFestive] = useState(false);
+  useEffect(() => {
+    const yes = isFestive() && localStorage.getItem(FESTIVE_OFF_KEY) !== "1";
+    queueMicrotask(() => setFestive(yes));
+  }, []);
+  const icons: MorphIcon[] = festive && baseIcons.length > 1 ? [...baseIcons, "snowflake"] : baseIcons;
   const key = icons.join(",");
 
   useEffect(() => {

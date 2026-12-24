@@ -53,6 +53,11 @@ export const MORPH_ICONS = {
     label: "Seen",
     d: "M6 50 Q50 8 94 50 Q50 92 6 50 Z M36 50 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0",
   },
+  // Seasonal (added to every set during the festive season, see lib/season.ts)
+  snowflake: {
+    label: "Season’s greetings",
+    d: "M50 8V92M13.6 29L86.4 71M13.6 71L86.4 29M40 14L50 24L60 14M40 86L50 76L60 86M15 42L28.5 38L25 24.5M85 58L71.5 62L75 75.5M15 58L28.5 62L25 75.5M85 42L71.5 38L75 24.5",
+  },
   grid: { label: "Work", d: "M12 12 H44 V44 H12 Z M56 12 H88 V44 H56 Z M12 56 H44 V88 H12 Z M56 56 H88 V88 H56 Z" },
 } as const;
 

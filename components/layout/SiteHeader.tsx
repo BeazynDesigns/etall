@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { SantaHat } from "@/components/festive/SantaHat";
 import { LagosClock } from "@/components/os/LagosClock";
 import { Button } from "@/components/ui/Button";
 import { useScrollDirection } from "@/lib/hooks/useScrollDirection";
@@ -45,7 +46,10 @@ export function SiteHeader({ contact }: { contact: MenuContact }) {
       >
         <div className="container-site flex h-14 items-center gap-6 md:h-16">
           <Link href="/" aria-label="Beazyn, home" className="flex h-11 shrink-0 pressable items-center">
-            <Logo className="h-7 w-auto md:h-8" on={overDarkHero ? "dark" : "light"} decorative />
+            <span className="relative">
+              <Logo className="h-7 w-auto md:h-8" on={overDarkHero ? "dark" : "light"} decorative />
+              <SantaHat />
+            </span>
           </Link>
 
           {/* Phone: live Lagos time in the middle of the status bar */}

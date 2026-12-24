@@ -1613,3 +1613,64 @@ html:has(.intro:not([data-skip])) .hk-hole-pos {
     transform: translateY(200%);
   }
 }
+
+/* ---------- Festive season (components/festive; on 1 Dec – 10 Jan, see lib/season.ts) ---------- */
+@keyframes bz-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* the sleigh crosses in a long, shallow arc */
+.bz-flight {
+  animation: bz-flight 11s cubic-bezier(.35, .1, .55, .9) both;
+}
+@keyframes bz-flight {
+  0% { transform: translate3d(-340px, 16px, 0) rotate(-3deg); }
+  45% { transform: translate3d(42vw, 2px, 0) rotate(-1deg); }
+  100% { transform: translate3d(calc(100vw + 340px), 9px, 0) rotate(1.5deg); }
+}
+@keyframes bz-flight-m {
+  0% { transform: translate3d(-200px, 6px, 0) rotate(-3deg); }
+  45% { transform: translate3d(40vw, 0, 0) rotate(-1deg); }
+  100% { transform: translate3d(calc(100vw + 200px), 3px, 0) rotate(1.5deg); }
+}
+@media (max-width: 767px) {
+  .bz-flight { animation-name: bz-flight-m; animation-duration: 8s; }
+  .bz-bob { animation-name: none; }
+}
+.bz-bob { animation: bz-bob 1.6s ease-in-out infinite alternate; }
+@keyframes bz-bob {
+  from { transform: translateY(-3px); }
+  to { transform: translateY(4px); }
+}
+.bz-gallop { animation: bz-gallop .48s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-gallop {
+  from { transform: translateY(-1.5px) rotate(-2deg); }
+  to { transform: translateY(1.5px) rotate(2deg); }
+}
+.bz-legs-a { animation: bz-legs .48s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+.bz-legs-b { animation: bz-legs .48s ease-in-out infinite alternate-reverse; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes bz-legs {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(9deg); }
+}
+.bz-nose-glow { animation: bz-nose 1.1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes bz-nose {
+  from { transform: scale(.75); opacity: .2; }
+  to { transform: scale(1.25); opacity: .45; }
+}
+.bz-dust { animation: bz-dust 1.4s ease-out infinite; }
+@keyframes bz-dust {
+  0% { transform: scale(.4); opacity: 0; }
+  20% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(.2) translateY(10px); opacity: 0; }
+}
+/* the Santa hat on the logo's "b" */
+.bz-hat { display: none; }
+html[data-festive] .bz-hat { display: block; animation: bz-hat-in .9s cubic-bezier(.2, 1.4, .4, 1) .3s both; }
+@keyframes bz-hat-in {
+  from { transform: translateY(-60%) rotate(-30deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-festive] .bz-hat { animation: none; }
+}

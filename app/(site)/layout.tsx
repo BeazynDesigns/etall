@@ -4,6 +4,7 @@ import { ConsentProvider } from "@/components/layout/Consent";
 import { Cursor } from "@/components/motion/Cursor";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { DockBar } from "@/components/layout/DockBar";
+import { Festive } from "@/components/festive/Festive";
 import { PreviewBadge } from "@/components/layout/PreviewBadge";
 import { SignalProvider } from "@/components/layout/SignalProvider";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -66,6 +67,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           <SiteFooter settings={settings} />
           {isPreview && <PreviewBadge />}
           <DockBar />
+          <Festive />
           <Cursor />
         </SmoothScroll>
         {process.env.VERCEL && <Analytics />}
