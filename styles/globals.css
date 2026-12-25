@@ -1614,7 +1614,7 @@ html:has(.intro:not([data-skip])) .hk-hole-pos {
   }
 }
 
-/* ---------- Festive season (components/festive; on 1 Dec – 10 Jan, see lib/season.ts) ---------- */
+/* ---------- Seasons (components/festive; Christmas 1–31 Dec, New Year 1–10 Jan, see lib/season.ts) ---------- */
 @keyframes bz-fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -1666,11 +1666,58 @@ html:has(.intro:not([data-skip])) .hk-hole-pos {
 }
 /* the Santa hat on the logo's "b" */
 .bz-hat { display: none; }
-html[data-festive] .bz-hat { display: block; animation: bz-hat-in .9s cubic-bezier(.2, 1.4, .4, 1) .3s both; }
+html[data-festive="christmas"] .bz-hat { display: block; animation: bz-hat-in .9s cubic-bezier(.2, 1.4, .4, 1) .3s both; }
 @keyframes bz-hat-in {
   from { transform: translateY(-60%) rotate(-30deg); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-festive] .bz-hat { animation: none; }
+  html[data-festive="christmas"] .bz-hat { animation: none; }
+}
+
+/* New Year: the midnight show (7.4s, SHOW_MS in components/festive/NewYear.tsx) and the countdown */
+.bz-ny-veil,
+.bz-ny-veil-in {
+  background: radial-gradient(120% 90% at 50% 45%, rgb(20, 9, 24), rgb(5, 3, 7));
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.bz-ny-veil { animation: bz-ny-veil 7.4s ease both; }
+.bz-ny-veil-in { animation: bz-fade-in .5s ease-out both; }
+@keyframes bz-ny-veil {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.bz-ny-copy { animation: bz-ny-copy 7.4s ease both; }
+@keyframes bz-ny-copy {
+  0%, 78% { opacity: 1; transform: none; filter: none; }
+  92%, 100% { opacity: 0; transform: scale(1.06); filter: blur(10px); }
+}
+.bz-ny-in { animation: bz-ny-in 1.2s cubic-bezier(.2, .9, .2, 1) var(--d, 0s) both; }
+@keyframes bz-ny-in {
+  from { opacity: 0; transform: translateY(.3em) scale(.9); filter: blur(14px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.bz-ny-shine {
+  background: linear-gradient(100deg, #FCAA1D 0%, #FFE3A3 18%, #FB882A 34%, #F0559A 52%, #A7028A 70%, #FCAA1D 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: bz-ny-shine 3.4s linear infinite;
+}
+@keyframes bz-ny-shine {
+  from { background-position: 100% 0; }
+  to { background-position: -160% 0; }
+}
+.bz-ny-tick.bz-ny-shine { animation: bz-ny-tick .9s cubic-bezier(.2, .9, .2, 1) both, bz-ny-shine 3.4s linear infinite; }
+@keyframes bz-ny-tick {
+  from { opacity: 0; transform: scale(1.7); filter: blur(12px); }
+  35% { opacity: 1; }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bz-ny-in, .bz-ny-shine, .bz-ny-tick.bz-ny-shine { animation: none; }
 }

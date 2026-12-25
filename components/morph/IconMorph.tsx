@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils/cn";
-import { FESTIVE_OFF_KEY, isFestive } from "@/lib/season";
+import { getSeason, offKey } from "@/lib/season";
 import { MORPH_ICONS, type MorphIcon } from "./icons";
 
 /*
@@ -121,13 +121,14 @@ export function IconMorph({
   const [index, setIndex] = useState(0);
   const [labelOn, setLabelOn] = useState(true);
   const [shown, setShown] = useState(0);
-  // In the festive season every set ends on a snowflake.
-  const [festive, setFestive] = useState(false);
+  // In season every set ends on a seasonal icon: a snowflake at Christmas, a spark at New Year.
+  const [seasonal, setSeasonal] = useState<MorphIcon | null>(null);
   useEffect(() => {
-    const yes = isFestive() && localStorage.getItem(FESTIVE_OFF_KEY) !== "1";
-    queueMicrotask(() => setFestive(yes));
+    const s = getSeason();
+    const icon = s && localStorage.getItem(offKey(s)) !== "1" ? (s === "christmas" ? "snowflake" : "spark") : null;
+    queueMicrotask(() => setSeasonal(icon));
   }, []);
-  const icons: MorphIcon[] = festive && baseIcons.length > 1 ? [...baseIcons, "snowflake"] : baseIcons;
+  const icons: MorphIcon[] = seasonal && baseIcons.length > 1 ? [...baseIcons, seasonal] : baseIcons;
   const key = icons.join(",");
 
   useEffect(() => {
