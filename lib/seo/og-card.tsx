@@ -29,7 +29,7 @@ export async function ogCard({ eyebrow, title, footer }: { eyebrow: string; titl
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- satori renders plain img */}
-        <img src={await logoSrc()} height={56} width={103} alt="" />
+        <img src={await logoSrc()} height={56} width={100} alt="" />
         <div style={{ display: "flex", fontSize: 22, letterSpacing: 4, color: "#8A8780" }}>
           {eyebrow.toUpperCase()}
         </div>

@@ -204,7 +204,7 @@ export default function StyleguidePage() {
         id="logo"
         index="00"
         title="Logo"
-        intro="Vectorised from the 2026 logo file. The script wordmark follows the text color, so one component works on ink and paper."
+        intro="From the master logo file (docs/brand/beazyn-logo.pdf): full colour, colour on dark, all black and all white."
       >
         <Sub title="Lockup">
           <div className="grid gap-(--gutter) md:grid-cols-2">

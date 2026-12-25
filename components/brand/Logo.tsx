@@ -7,10 +7,10 @@
 type Variant = "lockup" | "mark" | "mono" | "mark-mono";
 
 const FILES: Record<Variant, { dark: string; light: string; w: number; h: number }> = {
-  lockup: { dark: "beazyn-logo-on-dark.svg", light: "beazyn-logo-color.svg", w: 1617, h: 879 },
-  mono: { dark: "beazyn-logo-white.svg", light: "beazyn-logo-ink.svg", w: 1617, h: 879 },
-  mark: { dark: "beazyn-mark.svg", light: "beazyn-mark.svg", w: 481, h: 712 },
-  "mark-mono": { dark: "beazyn-mark-white.svg", light: "beazyn-mark-ink.svg", w: 481, h: 712 },
+  lockup: { dark: "beazyn-logo-on-dark.svg", light: "beazyn-logo-color.svg", w: 655, h: 365 },
+  mono: { dark: "beazyn-logo-white.svg", light: "beazyn-logo-ink.svg", w: 655, h: 365 },
+  mark: { dark: "beazyn-mark.svg", light: "beazyn-mark.svg", w: 194, h: 298 },
+  "mark-mono": { dark: "beazyn-mark-white.svg", light: "beazyn-mark-ink.svg", w: 194, h: 298 },
 };
 
 export function Logo({
