@@ -26,11 +26,10 @@ export default async function StartPage() {
         ])}
       />
       <PageHeader
-        icons={["plus", "bulb", "chat"]}
         label="Start a project"
         title={
           <>
-            Let&apos;s shape it <em className="text-muted not-italic">together.</em>
+            Let&apos;s shape it <em className="accent">together.</em>
           </>
         }
         lead="Signal asks a few sharp questions and builds your brief as you talk. Prefer a form, a call or email? They're all just below."

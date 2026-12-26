@@ -18,7 +18,7 @@ export function AskTeaser() {
             <SignalOrb size={20} /> Signal · studio assistant
           </p>
           <h2 id="ask" className="max-w-3xl text-h2">
-            Tell us what you&apos;re <em className="text-muted not-italic">building.</em>
+            Tell us what you&apos;re <em className="accent">building.</em>
           </h2>
           <form action={START_HREF} method="get" className="flex flex-col gap-3 md:flex-row">
             <label htmlFor="ask-q" className="sr-only">

@@ -41,7 +41,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             description: settings.description,
             address: {
               "@type": "PostalAddress",
-              streetAddress: address.street,
+              streetAddress: address.street || undefined,
               addressLocality: address.locality,
               addressRegion: address.region,
               addressCountry: "NG",

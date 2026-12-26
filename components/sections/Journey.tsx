@@ -103,7 +103,7 @@ export function Journey() {
             How it comes together
           </p>
           <h2 id="journey" className="max-w-3xl text-h2">
-            From idea to interface to <em className="text-signal not-italic">object.</em>
+            From idea to interface to <em className="accent">object.</em>
           </h2>
         </div>
         <div aria-hidden="true" className="journey-progress hidden h-px w-64 bg-rule">

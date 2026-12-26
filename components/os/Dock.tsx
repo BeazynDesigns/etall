@@ -6,8 +6,7 @@ import { cn } from "@/lib/utils/cn";
 import { SignalOrb } from "./SignalOrb";
 
 /**
- * Mobile dock (thumb zone): the two actions that matter, Start a project + Ask Signal.
- * Desktop twin: floating CTA + orb bottom-right. Phase 3 wires hide-on-scroll and the AI panel.
+ * Mobile dock (thumb zone): Start a project, plus Ask Signal where onAsk is given.
  */
 export function Dock({ onAsk, className }: { onAsk?: () => void; className?: string }) {
   return (
@@ -22,6 +21,7 @@ export function Dock({ onAsk, className }: { onAsk?: () => void; className?: str
       >
         Start a project
       </Link>
+      {onAsk && (
       <button
         type="button"
         onClick={() => {
@@ -33,6 +33,7 @@ export function Dock({ onAsk, className }: { onAsk?: () => void; className?: str
         <SignalOrb size={24} />
         Ask Signal
       </button>
+      )}
     </nav>
   );
 }

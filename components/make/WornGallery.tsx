@@ -110,7 +110,7 @@ export function WornGallery() {
         label="Made by us"
         title={
           <>
-            Worn, carried, <em className="text-muted not-italic">kept.</em>
+            Worn, carried, <em className="accent">kept.</em>
           </>
         }
       />
@@ -121,7 +121,7 @@ export function WornGallery() {
               <figure>
                 <div
                   className={cn(
-                    "relative overflow-hidden rounded-[22px]",
+                    "relative overflow-hidden rounded-panel",
                     t.tall ? "aspect-[3/4]" : "aspect-square",
                     t.cutout ? "studio-light" : "bg-surface",
                   )}

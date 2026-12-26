@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#fbfaf7",
   colorScheme: "dark light",
   viewportFit: "cover", // OS posture: draw under the notch, pad with safe-area insets
   width: "device-width",

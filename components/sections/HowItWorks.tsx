@@ -27,7 +27,7 @@ export function HowItWorks() {
         label="How it works"
         title={
           <>
-            Three steps. <em className="text-muted not-italic">A fixed price before we start.</em>
+            Three steps. <em className="accent">A fixed price before we start.</em>
           </>
         }
         aside={<Button href={START_HREF}>Start a project</Button>}

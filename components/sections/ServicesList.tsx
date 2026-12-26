@@ -73,7 +73,7 @@ export function ServicesList({
                   <span className="font-display text-h2 leading-none">
                     {beazify ? (
                       <>
-                        Make, <em className="text-muted not-italic">with Beazify</em>
+                        Make, <em className="accent">with Beazify</em>
                       </>
                     ) : (
                       s.title.split(/[ &,]/)[0]

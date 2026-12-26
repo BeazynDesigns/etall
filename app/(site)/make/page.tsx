@@ -32,11 +32,10 @@ export default async function MakePage() {
         ])}
       />
       <PageHeader
-        icons={["shirt", "make", "printer"]}
         label="Make · powered by Beazify"
         title={
           <>
-            Beazyn designs it. Beazify <em className="text-muted not-italic">makes it.</em>
+            Beazyn designs it. Beazify <em className="accent">makes it.</em>
           </>
         }
         lead={settings.beazify.oneLiner}

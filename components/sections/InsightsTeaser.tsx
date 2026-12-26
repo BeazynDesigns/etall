@@ -13,7 +13,7 @@ export function InsightsTeaser({ articles }: { articles: ArticleCardT[] }) {
         label="Insights"
         title={
           <>
-            Notes from the <em className="text-muted not-italic">studio.</em>
+            Notes from the <em className="accent">studio.</em>
           </>
         }
         aside={

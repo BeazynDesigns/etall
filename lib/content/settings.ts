@@ -35,7 +35,7 @@ const fallback: Settings = {
   description: site.description,
   email: site.email,
   phones: site.phones.map((p) => ({ ...p })),
-  whatsappHref: null,
+  whatsappHref: `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`,
   address: { ...site.address, mapUrl: null },
   socials: site.socials.map((s) => ({ ...s })),
   calLink: null,
@@ -59,7 +59,7 @@ export async function getSettings(): Promise<Settings> {
     description: s.description ?? fallback.description,
     email: s.email ?? fallback.email,
     phones: phones.length ? phones : fallback.phones,
-    whatsappHref: s.whatsapp ? `https://wa.me/${s.whatsapp.replace(/\D/g, "")}` : null,
+    whatsappHref: s.whatsapp ? `https://wa.me/${s.whatsapp.replace(/\D/g, "")}` : fallback.whatsappHref,
     address: {
       street: s.address?.street ?? fallback.address.street,
       locality: s.address?.locality ?? fallback.address.locality,

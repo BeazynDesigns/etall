@@ -10,7 +10,7 @@ export type LegalDoc = {
   sections: { h: string; p: string[] }[];
 };
 
-const CONTROLLER = "Beazyn Agencies Limited, Emina Crescent, Toyin Street, Ikeja, Lagos, Nigeria";
+const CONTROLLER = "Beazyn Agencies Limited, Lekki, Lagos, Nigeria";
 
 export const LEGAL: LegalDoc[] = [
   {

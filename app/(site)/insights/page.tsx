@@ -31,11 +31,10 @@ export default async function InsightsPage() {
         ])}
       />
       <PageHeader
-        icons={["bulb", "eye", "chat"]}
         label="Insights"
         title={
           <>
-            What we&apos;re learning, <em className="text-muted not-italic">written down.</em>
+            What we&apos;re learning, <em className="accent">written down.</em>
           </>
         }
         lead="Articles, reports and Africa market notes from the studio."

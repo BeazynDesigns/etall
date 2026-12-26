@@ -135,7 +135,7 @@ export function BusinessByDesign() {
               className="absolute inset-x-0 bottom-[14svh] max-w-3xl lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2"
             >
               <p className="label-mono text-white/55">
-                Beazyn <span className="text-white/30">/ˈbiː.zɪn/</span>
+                Beazyn <span className="tracking-normal text-white/40 normal-case">/ˈbiː.zaɪn/</span>
               </p>
               <h1 className="mt-5 text-display">
                 Business

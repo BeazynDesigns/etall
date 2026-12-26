@@ -115,7 +115,7 @@ export function NewYearShow({ year, onDone }: { year: number; onDone: () => void
           <p className="bz-ny-in label-mono tracking-[.3em] text-white/70 uppercase" style={{ "--d": ".35s" } as React.CSSProperties}>
             Happy New Year
           </p>
-          <p className="relative mt-3 font-display text-[clamp(6.5rem,30vw,22rem)] leading-[.86] font-semibold tracking-[-.05em]">
+          <p className="relative mt-3 font-display text-[clamp(6.5rem,30vw,22rem)] leading-[.86] tracking-[-.02em]">
             <span className="sr-only">{year}</span>
             {digits.map((d, i) => (
               <span
@@ -177,7 +177,7 @@ export function NewYearCountdown({ target, year, onZero }: { target: number; yea
           <p className="label-mono tracking-[.3em] text-white/60 uppercase">{year} in</p>
           <p
             key={left}
-            className="bz-ny-tick bz-ny-shine mt-2 font-display text-[clamp(8rem,34vw,26rem)] leading-[.85] font-semibold tracking-[-.05em] tabular-nums"
+            className="bz-ny-tick bz-ny-shine mt-2 font-display text-[clamp(8rem,34vw,26rem)] leading-[.85] tracking-[-.02em] tabular-nums"
           >
             {left}
           </p>

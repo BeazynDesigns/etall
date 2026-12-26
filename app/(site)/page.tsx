@@ -5,7 +5,6 @@ import { BusinessByDesign } from "@/components/story/BusinessByDesign";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { FaqList } from "@/components/page/FaqList";
 import { AppsSection } from "@/components/sections/AppsSection";
-import { AskTeaser } from "@/components/sections/AskTeaser";
 import { ClientStrip } from "@/components/sections/ClientStrip";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Journey } from "@/components/sections/Journey";
@@ -74,9 +73,6 @@ export default async function HomePage() {
       </div>
       <div className="cv-auto">
         <FaqList faqs={faqs} title="Good to know" id="home-faqs" />
-      </div>
-      <div className="cv-auto">
-        <AskTeaser />
       </div>
     </PageTransition>
   );

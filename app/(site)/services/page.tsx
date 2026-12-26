@@ -34,7 +34,7 @@ export default async function ServicesPage() {
         title={
           <>
             Design who you are. Build what you ship. Make what people{" "}
-            <em className="text-muted not-italic">hold.</em>
+            <em className="accent">hold.</em>
           </>
         }
         lead="Five services, one team, and a fixed quote before we start."

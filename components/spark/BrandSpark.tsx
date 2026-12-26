@@ -79,7 +79,7 @@ export function BrandSpark({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3"
             <SignalOrb size={18} state={busy ? "answering" : "idle"} /> Brand Spark
           </p>
           <H id={`${id}-h`} className="text-h2">
-            Three directions for your brand, <em className="text-muted not-italic">in seconds.</em>
+            Three directions for your brand, <em className="accent">in seconds.</em>
           </H>
           <p className="max-w-2xl text-body text-muted">
             A quick AI exploration to start the conversation. Colors, type and a line for each, plus a look at

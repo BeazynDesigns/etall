@@ -393,12 +393,6 @@ export function IconMorph({
           )}
           aria-live="off"
         >
-          {icons.length > 1 && (
-            <span className="tabular-nums">
-              {String(shown + 1).padStart(2, "0")}
-              <span className="opacity-40"> / {String(icons.length).padStart(2, "0")}</span>
-            </span>
-          )}
           <span className={tone === "dark" ? "text-white" : "text-ink"}>{MORPH_ICONS[current].label}</span>
         </p>
       )}

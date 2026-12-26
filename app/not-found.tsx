@@ -50,7 +50,7 @@ export default function NotFound() {
             <SignalOrb size={18} state="listening" /> 404 · Signal lost
           </p>
           <h1 className="col-span-full text-display">
-            Lost the <em className="text-signal not-italic">thread.</em>
+            Lost the <em className="accent">thread.</em>
           </h1>
           <p className="col-span-full max-w-xl text-lead text-muted">
             This page moved or never existed. The old site&apos;s pages now live somewhere better.

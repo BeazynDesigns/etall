@@ -98,7 +98,7 @@ export function Menu({
             <div className="container-site flex flex-1 flex-col gap-6 pt-4 md:hidden">
               <div className="grid grid-cols-2 gap-3">
                 <div
-                  className="menu-item flex aspect-square flex-col justify-between rounded-[24px] bg-surface p-4"
+                  className="menu-item flex aspect-square flex-col justify-between rounded-panel bg-surface p-4"
                   style={{ ["--i" as string]: 0 }}
                 >
                   <span className="label-mono text-muted">Lagos</span>
@@ -113,12 +113,12 @@ export function Menu({
                     close();
                     signal.open();
                   }}
-                  className="menu-item flex aspect-square pressable flex-col justify-between rounded-[24px] bg-surface p-4 text-left"
+                  className="menu-item flex aspect-square pressable flex-col justify-between rounded-panel bg-surface p-4 text-left"
                   style={{ ["--i" as string]: 1 }}
                 >
                   <SignalOrb size={36} />
                   <span>
-                    <span className="block font-display text-[1.375rem] leading-tight">Ask Signal</span>
+                    <span className="block text-[1.375rem] leading-tight font-medium">Ask Signal</span>
                     <span className="text-small text-muted">Studio assistant</span>
                   </span>
                 </button>

@@ -9,6 +9,6 @@ export default function Image() {
   return ogCard({
     eyebrow: "Brand and technology studio",
     title: "Brands, apps and things you can hold.",
-    footer: "beazyn.com · Ikeja, Lagos",
+    footer: "beazyn.com · Lekki, Lagos",
   });
 }

@@ -12,7 +12,7 @@ import { START_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Email, call or WhatsApp Beazyn in Ikeja, Lagos. We reply within one working day.",
+  description: "Email, call or WhatsApp Beazyn in Lekki, Lagos. We reply within one working day.",
   alternates: { canonical: "/contact" },
 };
 
@@ -32,11 +32,10 @@ export default async function ContactPage() {
         ])}
       />
       <PageHeader
-        icons={["chat", "mail", "phone"]}
         label="Contact"
         title={
           <>
-            Say <em className="text-muted not-italic">hello.</em>
+            Say <em className="accent">hello.</em>
           </>
         }
         lead={
@@ -65,7 +64,8 @@ export default async function ContactPage() {
             {s.whatsappHref && (
               <ListRow
                 href={s.whatsappHref}
-                title="WhatsApp"
+                title="Chat on WhatsApp"
+                detail="+234 707 300 0029"
                 external
                 leading={<Glyph name="contact" className="size-5" />}
               />
@@ -77,7 +77,7 @@ export default async function ContactPage() {
             <ListRow
               href={mapHref}
               title={`${s.address.locality}, ${s.address.region}`}
-              detail={s.address.street}
+              detail={s.address.street || undefined}
               external
             />
           </ListGroup>
@@ -87,7 +87,7 @@ export default async function ContactPage() {
             ))}
           </ListGroup>
         </div>
-        <section aria-labelledby="write" className="col-span-full lg:col-span-6 lg:col-start-7">
+        <section aria-labelledby="write" className="col-span-full self-start lg:sticky lg:top-28 lg:col-span-6 lg:col-start-7">
           <h2 id="write" className="mb-8 text-h3">
             Or write to us here
           </h2>

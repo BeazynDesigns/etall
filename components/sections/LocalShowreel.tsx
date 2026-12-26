@@ -60,7 +60,7 @@ export function LocalShowreel() {
         label="Showreel"
         title={
           <>
-            Twenty seconds of <em className="text-muted not-italic">what we make.</em>
+            Twenty seconds of <em className="accent">what we make.</em>
           </>
         }
       />

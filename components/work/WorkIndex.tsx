@@ -10,6 +10,7 @@ import { DISCIPLINE_LABEL, INDUSTRY_LABEL } from "@/lib/content/labels";
 import type { WorkCard as WorkCardT } from "@/lib/content/types";
 import { track } from "@/lib/analytics/track";
 import { cn } from "@/lib/utils/cn";
+import { workSpan } from "@/lib/work-layout";
 import { WorkCard } from "./WorkCard";
 
 type View = "grid" | "list";
@@ -35,6 +36,8 @@ export function WorkIndex({ work }: { work: WorkCardT[] }) {
     [work],
   );
   const matches = (w: WorkCardT) => (!d || w.disciplines.includes(d)) && (!i || w.industry === i);
+  // Rhythm follows what is on show, so filtering keeps the wide/narrow alternation.
+  const pos = new Map(work.filter(matches).map((w, n) => [w.slug, n]));
   const count = work.filter(matches).length;
 
   const grid = useRef<HTMLUListElement>(null);
@@ -147,13 +150,13 @@ export function WorkIndex({ work }: { work: WorkCardT[] }) {
               key={w.slug}
               data-flip={w.slug}
               hidden={!matches(w)}
-              className="col-span-full md:col-span-3 lg:col-span-6"
+              className={workSpan(pos.get(w.slug) ?? idx).li}
             >
               <WorkCard
                 work={w}
                 headingLevel="h2"
                 priority={idx === 0}
-                sizes="(min-width: 768px) 50vw, 100vw"
+                sizes={workSpan(pos.get(w.slug) ?? idx).sizes}
               />
             </li>
           ))}

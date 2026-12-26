@@ -211,7 +211,7 @@ export const GENERAL_FAQS: Faq[] = [
   ),
   faq(
     "Where are you based? Do you work remotely?",
-    "Our studio is in Ikeja, Lagos. We work with clients in person and remotely.",
+    "Our studio is in Lekki, Lagos. We work with clients in person and remotely.",
   ),
   faq(
     "How do I start?",

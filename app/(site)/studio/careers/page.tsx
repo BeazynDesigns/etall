@@ -40,11 +40,10 @@ export default async function CareersPage() {
         ]}
       />
       <PageHeader
-        icons={["mark", "plus", "phone"]}
         label="Studio · Careers"
         title={
           <>
-            Do the best work of your <em className="text-muted not-italic">career.</em>
+            Do the best work of your <em className="accent">career.</em>
           </>
         }
         lead="Brand, product and production under one roof, in a studio that makes things you can hold. We hire for craft and curiosity."

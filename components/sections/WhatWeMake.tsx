@@ -29,7 +29,7 @@ export function WhatWeMake({ services }: { services: Service[] }) {
         label="What we make"
         title={
           <>
-            One team, from the first idea <em className="text-muted not-italic">to the finished thing.</em>
+            One team, from the first idea <em className="accent">to the finished thing.</em>
           </>
         }
       />

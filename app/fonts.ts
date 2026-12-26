@@ -1,23 +1,23 @@
-import { Geist, Geist_Mono, Inter_Tight } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Sans, Instrument_Serif, Inter_Tight } from "next/font/google";
 
 /**
- * Free tier per brief §4.3. Swap Inter Tight → PP Neue Montreal via next/font/local once the
- * licence lands. The Instrument Serif accent was retired in the light, Apple-style redesign
- * (accent words are now grey or gradient), which also saves a font download.
+ * Typography (2026-12 refresh, editorial): Instrument Serif headlines, Instrument Sans text.
+ * Inter Tight, Geist and Geist Mono are declared, not preloaded, for Brand Spark's previews
+ * (lib/ai/spark.ts); browsers only download them when a Spark direction uses them.
  */
 export const display = Inter_Tight({
   subsets: ["latin"],
-  weight: ["400", "500", "600"], // 600 for headlines (Apple-style semibold)
+  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-inter-tight",
-  preload: true, // hero headline = LCP
+  preload: false,
 });
 
 export const sans = Geist({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-geist",
-  preload: true,
+  preload: false,
 });
 
 export const mono = Geist_Mono({
@@ -27,4 +27,21 @@ export const mono = Geist_Mono({
   preload: false,
 });
 
-export const fontVariables = [display, sans, mono].map((f) => f.variable).join(" ");
+export const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-instrument-serif",
+  preload: true, // hero headline = LCP
+});
+
+export const text = Instrument_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-instrument-sans",
+  preload: true,
+});
+
+
+export const fontVariables = [display, sans, mono, serif, text].map((f) => f.variable).join(" ");

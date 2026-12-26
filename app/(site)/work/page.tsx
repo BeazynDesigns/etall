@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageTransition } from "@/components/motion/PageTransition";
-import { IconMorph } from "@/components/morph/IconMorph";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
+import { workSpan } from "@/lib/work-layout";
 import { WorkCard } from "@/components/work/WorkCard";
 import { WorkIndex } from "@/components/work/WorkIndex";
 import { getWork } from "@/lib/content";
@@ -33,10 +33,9 @@ export default async function WorkPage() {
           label={`Work · ${work.length} ${work.length === 1 ? "project" : "projects"}`}
           title={
             <>
-              Things we&apos;ve made <em className="text-muted not-italic">real.</em>
+              Things we&apos;ve made <em className="accent">real.</em>
             </>
           }
-          aside={<IconMorph icons={["grid", "brand", "digital", "make"]} className="mx-auto w-52 lg:w-64" />}
         />
         <div className="mt-12 md:mt-20">
           {work.length ? (
@@ -45,12 +44,12 @@ export default async function WorkPage() {
               fallback={
                 <ul className="grid-site gap-y-14">
                   {work.map((w, idx) => (
-                    <li key={w.slug} className="col-span-full md:col-span-3 lg:col-span-6">
+                    <li key={w.slug} className={workSpan(idx).li}>
                       <WorkCard
                         work={w}
                         headingLevel="h2"
                         priority={idx === 0}
-                        sizes="(min-width: 768px) 50vw, 100vw"
+                        sizes={workSpan(idx).sizes}
                       />
                     </li>
                   ))}

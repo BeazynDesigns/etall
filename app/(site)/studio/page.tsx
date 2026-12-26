@@ -50,11 +50,10 @@ export default async function StudioPage() {
         ])}
       />
       <PageHeader
-        icons={["mark", "plus", "bulb"]}
         label="Studio · Lagos"
         title={
           <>
-            We make magic out of <em className="text-muted not-italic">your brand.</em>
+            We make magic out of <em className="accent">your brand.</em>
           </>
         }
       />
@@ -133,7 +132,7 @@ export default async function StudioPage() {
             label="The team"
             title={
               <>
-                The people behind <em className="text-muted not-italic">the work.</em>
+                The people behind <em className="accent">the work.</em>
               </>
             }
           />

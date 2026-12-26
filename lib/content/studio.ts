@@ -4,7 +4,7 @@
  */
 export const STUDIO = {
   intro: [
-    "Beazyn is a brand and technology studio in Ikeja, Lagos. We design identities, build websites and apps, run campaigns and produce the things people hold, so a business can look, work and sell like the best in its field.",
+    "Beazyn is a brand and technology studio in Lekki, Lagos. We design identities, build websites and apps, run campaigns and produce the things people hold, so a business can look, work and sell like the best in its field.",
     "We love finding simple answers to complex business problems, and we put your brand into every detail, from design to code. When it needs to leave the screen, our sister company Beazify prints and produces it.",
     "We know the colours of your dreams, the shape of your vision and the language of your business. Our job is to fuse them, colours and shapes, language and logos, into something people remember.",
   ],

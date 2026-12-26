@@ -31,7 +31,7 @@ const PAGES: SearchDoc[] = [
     title: "Contact",
     href: "/contact",
     kind: "Page",
-    text: "email phone whatsapp address ikeja lagos office",
+    text: "email phone whatsapp address lekki lagos office",
   },
   {
     title: "Privacy policy",

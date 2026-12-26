@@ -23,7 +23,7 @@ export function Proof({
         label="Proof"
         title={
           <>
-            Trusted by teams who <em className="text-muted not-italic">ship.</em>
+            Trusted by teams who <em className="accent">ship.</em>
           </>
         }
       />

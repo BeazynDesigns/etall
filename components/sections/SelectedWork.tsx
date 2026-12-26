@@ -15,7 +15,7 @@ export function SelectedWork({ work }: { work: WorkCardT[] }) {
         label="Selected work"
         title={
           <>
-            Proof, not <em className="text-muted not-italic">promises.</em>
+            Proof, not <em className="accent">promises.</em>
           </>
         }
         aside={

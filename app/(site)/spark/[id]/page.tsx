@@ -31,7 +31,7 @@ async function SparkView({ params }: { params: PageProps<"/spark/[id]">["params"
   return (
     <>
       <h1 className="mb-10 text-h1">
-        {s.input.name}, <em className="text-muted not-italic">three ways.</em>
+        {s.input.name}, <em className="accent">three ways.</em>
       </h1>
       <SparkResults result={s} />
       <div className="mt-12 flex flex-wrap gap-3">

@@ -54,13 +54,10 @@ export function WorkCard({
             {work.title}
           </Link>
         </Heading>
-        <ul className="flex flex-wrap gap-2" aria-label="Disciplines">
-          {work.disciplines.map((d) => (
-            <li key={d} className="rounded-pill border border-rule px-3 py-1 text-small text-muted">
-              {DISCIPLINE_LABEL[d] ?? d}
-            </li>
-          ))}
-        </ul>
+        <p className="text-small text-muted">
+          <span className="sr-only">Disciplines: </span>
+          {work.disciplines.map((d) => DISCIPLINE_LABEL[d] ?? d).join(", ")}
+        </p>
       </div>
     </article>
   );

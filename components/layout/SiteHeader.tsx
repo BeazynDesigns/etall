@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { SantaHat } from "@/components/festive/SantaHat";
-import { LagosClock } from "@/components/os/LagosClock";
 import { Button } from "@/components/ui/Button";
 import { useScrollDirection } from "@/lib/hooks/useScrollDirection";
 import { primaryNav, START_HREF } from "@/lib/site";
@@ -15,7 +14,7 @@ import { Menu, type MenuContact } from "./Menu";
 
 /**
  * One header, two postures (Addendum A).
- * Phones: OS status bar (logo · Lagos time · Menu). Desktop: Apple-style slim nav.
+ * Phones: logo and Menu. Desktop: a slim nav.
  * Frosted light glass everywhere, except at the very top of the home page, where it takes the
  * hero's near-black so it reads as part of the dark chapter. Hides on scroll down.
  */
@@ -52,11 +51,7 @@ export function SiteHeader({ contact }: { contact: MenuContact }) {
             </span>
           </Link>
 
-          {/* Phone: live Lagos time in the middle of the status bar */}
-          <span className="flex flex-1 items-center justify-center gap-2 label-mono text-muted md:hidden">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-signal" />
-            <LagosClock />
-          </span>
+          <span aria-hidden="true" className="flex-1 md:hidden" />
 
           {/* Desktop: editorial links */}
           <nav aria-label="Primary" className="hidden flex-1 justify-center lg:flex">
@@ -95,10 +90,6 @@ export function SiteHeader({ contact }: { contact: MenuContact }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-3 md:ml-0 md:flex-1 md:justify-end lg:flex-none">
-            <span className="hidden items-center gap-2 label-mono text-muted xl:flex">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-signal" />
-              <LagosClock />
-            </span>
             <Button href={START_HREF} className="hidden h-9 px-4 md:inline-flex">
               Start a project
             </Button>

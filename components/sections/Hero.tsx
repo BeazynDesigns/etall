@@ -35,7 +35,7 @@ export function Hero({ headline, tagline }: { headline: string; tagline: string 
         </p>
         <SplitLines as="h1" onView={false} className="col-span-full text-display lg:col-span-9">
           {before}
-          <em className="text-signal not-italic">
+          <em className="accent">
             {headline.slice(before.length, before.length + accent.length)}
           </em>
           {after}

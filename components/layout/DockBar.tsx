@@ -2,18 +2,24 @@
 
 import { Dock } from "@/components/os/Dock";
 import { SignalOrb } from "@/components/os/SignalOrb";
+import { usePathname } from "next/navigation";
 import { useScrollDirection } from "@/lib/hooks/useScrollDirection";
 import { cn } from "@/lib/utils/cn";
 import { useSignal } from "./SignalProvider";
 
+/** Where the assistant is offered on screen. Elsewhere it stays one keystroke away (⌘K / Ctrl+K). */
+const ASK_PAGES = ["/contact", "/start"];
+
 /**
- * Phones: the dock in the thumb zone (Start a project + Ask Signal), hides on scroll down.
- * Desktop twin: a floating Ask Signal pill, bottom-right ("Start a project" lives in the nav).
+ * Phones: "Start a project" in the thumb zone, hides on scroll down; on the contact and start pages
+ * it also offers Ask Signal. Desktop: an Ask Signal pill on those two pages only.
  */
 export function DockBar() {
   const { open, isOpen } = useSignal();
   const { direction } = useScrollDirection({ threshold: 200 });
   const hidden = direction === "down" || isOpen;
+  const pathname = usePathname();
+  const ask = ASK_PAGES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
   return (
     <>
@@ -24,8 +30,9 @@ export function DockBar() {
           "data-[hidden]:translate-y-[140%]",
         )}
       >
-        <Dock onAsk={open} />
+        <Dock onAsk={ask ? open : undefined} />
       </div>
+      {ask && (
       <button
         type="button"
         onClick={open}
@@ -36,6 +43,7 @@ export function DockBar() {
         Ask Signal
         <kbd className="rounded-[6px] border border-rule px-1.5 py-0.5 label-mono text-fg">⌘K</kbd>
       </button>
+      )}
     </>
   );
 }

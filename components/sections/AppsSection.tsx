@@ -11,7 +11,7 @@ export function AppsSection({ label = "Apps we've shipped" }: { label?: string }
         label={label}
         title={
           <>
-            In people&apos;s pockets, <em className="text-muted not-italic">every day.</em>
+            In people&apos;s pockets, <em className="accent">every day.</em>
           </>
         }
       />

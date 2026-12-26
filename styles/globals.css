@@ -15,11 +15,12 @@
   --color-ink: #0b0b0c;
   --color-paper: #f4f1ea;
   /* Apple-style light system (2026-12 redesign) */
-  --color-snow: #ffffff;
-  --color-mist: #f5f5f7; /* tiles, footer, quiet sections */
-  --color-mist-deep: #e8e8ed;
-  --color-carbon: #1d1d1f; /* primary text on light */
-  --color-slate: #6e6e73; /* secondary text on light: 5.07:1 on white, 4.66:1 on mist */
+  /* Warm paper system (2026-12 refresh; was Apple grey) */
+  --color-snow: #fbfaf7; /* page */
+  --color-mist: #f1ede6; /* quiet sections, footer, image wells */
+  --color-mist-deep: #e5e0d7;
+  --color-carbon: #1b1a18; /* primary text on light: 14.9:1 on mist */
+  --color-slate: #67625a; /* secondary text on light: 5.80:1 on page, 5.18:1 on mist */
   --color-graphite: #1a1a1d;
   --color-graphite-raised: #232327;
   --color-stone: #8a8780; /* secondary text on dark only (5.49:1 on ink) */
@@ -48,24 +49,25 @@
   --color-beazify-mist: #f5f5f7;
 
   /* Typography */
-  --font-display: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  /* Editorial: a serif that speaks softly and large, over a plain, warm sans */
+  --font-display: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
   --font-serif: var(--font-instrument-serif), "Instrument Serif", ui-serif, Georgia, serif;
-  --font-sans: var(--font-geist), "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-instrument-sans), "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
 
   /* Apple-like scale: big but composed, tight tracking, semibold. */
   --text-display: clamp(3rem, 8.5vw, 8rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.035em;
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.02em;
   --text-h1: clamp(2.5rem, 6vw, 5.5rem);
-  --text-h1--line-height: 1.02;
-  --text-h1--letter-spacing: -0.03em;
+  --text-h1--line-height: 0.98;
+  --text-h1--letter-spacing: -0.02em;
   --text-h2: clamp(2rem, 4.2vw, 3.75rem);
-  --text-h2--line-height: 1.05;
-  --text-h2--letter-spacing: -0.025em;
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.015em;
   --text-h3: clamp(1.375rem, 2vw, 2rem);
-  --text-h3--line-height: 1.15;
-  --text-h3--letter-spacing: -0.015em;
+  --text-h3--line-height: 1.12;
+  --text-h3--letter-spacing: -0.005em;
   --text-lead: clamp(1.1875rem, 1.4vw, 1.5rem);
   --text-lead--line-height: 1.45;
   --text-body: 1.0625rem;
@@ -86,9 +88,9 @@
   /* Radius */
   --radius-none: 0;
   --radius-pill: 999px;
-  --radius-card: 28px;
-  --radius-panel: 28px;
-  --radius-tile: 16px;
+  --radius-card: 6px;
+  --radius-panel: 8px;
+  --radius-tile: 4px;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -184,7 +186,7 @@
   --margin: 1.25rem; /* 20px */
   --gutter: 1rem;
   --section: 5.5rem; /* 88px */
-  --surface-radius: 24px;
+  --surface-radius: 4px;
   --statusbar-h: 3.5rem;
   --dock-h: 4rem;
   --safe-top: env(safe-area-inset-top, 0px);
@@ -198,7 +200,7 @@
     --margin: 2rem;
     --gutter: 1.5rem;
     --section: 8rem;
-    --surface-radius: 28px; /* Apple-style rounded tiles on every screen */
+    --surface-radius: 6px; /* barely-there corners: photographs, not app tiles */
   }
 }
 
@@ -352,14 +354,15 @@
   padding-block: var(--section);
 }
 
-/* Eyebrow label. Kept the name for compatibility; now Apple-style: small, semibold,
-   sentence case, no mono. */
+/* Eyebrow label (name kept for compatibility): small caps-style, tracked, like a magazine's
+   section line. */
 @utility label-mono {
   font-family: var(--font-sans);
-  font-size: 0.875rem;
-  line-height: 1.3;
-  letter-spacing: -0.005em;
-  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  text-transform: uppercase;
 }
 
 /* Gradient text for 1–2 key words */
@@ -754,7 +757,7 @@ html.has-cursor [contenteditable] {
   background: var(--signal);
 }
 .cursor__label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
@@ -1720,4 +1723,48 @@ html[data-festive="christmas"] .bz-hat { display: block; animation: bz-hat-in .9
 }
 @media (prefers-reduced-motion: reduce) {
   .bz-ny-in, .bz-ny-shine, .bz-ny-tick.bz-ny-shine { animation: none; }
+}
+
+/* ---------- Editorial type (2026-12 refresh; app/fonts.ts) ---------- */
+body {
+  font-feature-settings: normal;
+}
+/* Instrument Serif has one weight: never let a utility fake a bold. */
+:is(h1, h2, h3, h4, .font-display) {
+  font-weight: 400;
+  font-synthesis: none;
+}
+/* Small titles (cards, service names, list headings) read crisper in the sans: the serif is for
+   big type only. */
+:is(.text-h3, h4, h5, h6, .font-display:is(.text-body, .text-small, .text-lead)) {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+}
+:is(.text-h3, h4, h5, h6) .accent {
+  font-style: normal;
+}
+
+/* The one emphasis a headline gets: the same words, in italic. */
+.accent {
+  font-style: normal;
+}
+:is(h1, h2, h3, h4, .font-display) .accent {
+  font-style: italic;
+}
+
+/* Film grain: a whisper of texture over everything, so flat colour reads as paper and print. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media print {
+  body::after { display: none; }
 }

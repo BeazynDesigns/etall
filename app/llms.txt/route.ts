@@ -6,7 +6,7 @@ export async function GET() {
   const [s, services] = await Promise.all([getSettings(), getServices()]);
   const body = `# Beazyn
 
-> Beazyn is a brand and technology studio in Lagos, Nigeria. It designs brands, builds websites, apps and AI products, and makes physical products through its sister company Beazify. Its studio is in Ikeja, Lagos, and it works with clients in person and remotely.
+> Beazyn is a brand and technology studio in Lagos, Nigeria. It designs brands, builds websites, apps and AI products, and makes physical products through its sister company Beazify. Its studio is in Lekki, Lagos, and it works with clients in person and remotely.
 
 Legal name: ${s.legalName}
 Email: ${s.email}

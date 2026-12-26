@@ -15,9 +15,11 @@ export const site = {
     { display: "+234 704 444 8894", href: "tel:+2347044448894" },
     { display: "+234 707 300 0029", href: "tel:+2347073000029" },
   ],
+  /** WhatsApp chat (dial format). */
+  whatsapp: "+2347073000029",
   address: {
-    street: "Emina Crescent, Toyin Street",
-    locality: "Ikeja",
+    street: "",
+    locality: "Lekki",
     region: "Lagos",
     country: "Nigeria",
   },

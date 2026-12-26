@@ -49,7 +49,7 @@ export function MockupToReal() {
         label="Worn in real life"
         title={
           <>
-            From mock-up <em className="text-muted not-italic">to match day.</em>
+            From mock-up <em className="accent">to match day.</em>
           </>
         }
       />
@@ -76,7 +76,7 @@ export function MockupToReal() {
                     style={{ objectPosition: s.position }}
                   />
                 </div>
-                <div className="mtr-mock absolute overflow-hidden rounded-[20px] shadow-[0_20px_50px_-20px_rgb(0_0_0/0.5)] studio-light">
+                <div className="mtr-mock absolute overflow-hidden rounded-panel shadow-[0_20px_50px_-20px_rgb(0_0_0/0.5)] studio-light">
                   <span className="absolute inset-[8%]">
                     <NextImage
                       src={s.mock}
