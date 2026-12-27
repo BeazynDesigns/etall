@@ -6,7 +6,8 @@ import { Sheet } from "@/components/os/Sheet";
 import { SignalOrb } from "@/components/os/SignalOrb";
 import { type Brief, BRIEF_LABELS, type Card, SERVICE_ENUM } from "@/lib/ai/protocol";
 import { track } from "@/lib/analytics/track";
-import { BUDGETS, TIMELINES } from "@/lib/leads";
+import { budgetsFor, currencyOf, TIMELINES } from "@/lib/leads";
+import { CurrencyToggle, useBudgetCurrency } from "@/components/forms/CurrencyToggle";
 import { cn } from "@/lib/utils/cn";
 import { SignalCard } from "./Cards";
 import { CONSENT_KEY, sessionId, streamSignal } from "./stream";
@@ -45,6 +46,7 @@ export function BriefBuilder({ studioEmail, calLink }: { studioEmail: string; ca
   );
   const [input, setInput] = useState(seedQ);
   const [busy, setBusy] = useState(false);
+  const [currency] = useBudgetCurrency();
   const [complete, setComplete] = useState(false);
   const [unavailable, setUnavailable] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
@@ -104,7 +106,7 @@ export function BriefBuilder({ studioEmail, calLink }: { studioEmail: string; ca
   const lastAssistant = [...msgs].reverse().find((m) => m.role === "assistant")?.content ?? "";
   const quick =
     !busy && /budget/i.test(lastAssistant) && !brief.budget
-      ? BUDGETS
+      ? budgetsFor(currency)
       : !busy && /timeline|when do you|by when|how soon/i.test(lastAssistant) && !brief.timeline
         ? TIMELINES
         : [];
@@ -295,6 +297,7 @@ function BriefPanel({
   bare?: boolean;
 }) {
   const set = <K extends keyof Brief>(k: K, v: Brief[K]) => setBrief((b) => ({ ...b, [k]: v || undefined }));
+  const [currency, setCurrency] = useBudgetCurrency();
   const [mode, setMode] = useState<"idle" | "send" | "email">("idle");
   const [status, setStatus] = useState<string | null>(null);
   const field =
@@ -429,7 +432,17 @@ function BriefPanel({
         </div>
       </fieldset>
       <div className="grid gap-3 sm:grid-cols-2">
-        {select("budget", BUDGETS)}
+        <div className="flex flex-col gap-2">
+          {select("budget", budgetsFor(currencyOf(brief.budget) ?? currency))}
+          <CurrencyToggle
+            value={currencyOf(brief.budget) ?? currency}
+            onChange={(c) => {
+              setCurrency(c);
+              if (currencyOf(brief.budget) && currencyOf(brief.budget) !== c) set("budget", undefined as never);
+            }}
+            className="self-start"
+          />
+        </div>
         {select("timeline", TIMELINES)}
       </div>
       {text("references", 2)}

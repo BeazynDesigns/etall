@@ -70,6 +70,9 @@ export default async function ContactPage() {
                 leading={<Glyph name="contact" className="size-5" />}
               />
             )}
+            {s.calLink && (
+              <ListRow href={s.calLink} title="Book a call" detail="Pick a time that suits you" external />
+            )}
             <ListRow href={`mailto:${s.email}?subject=Press`} title="Press" detail={s.email} />
             <ListRow href="/studio/careers" title="Careers" detail="Open roles and portfolios" />
           </ListGroup>

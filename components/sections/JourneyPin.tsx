@@ -41,7 +41,25 @@ export function JourneyPin() {
       }, section);
       const onLenis = () => ScrollTrigger.update();
       lenis?.on("scroll", onLenis);
+      // The pin's start is measured from the page above it, which keeps changing height after load
+      // (lazy sections rendering, images, the web font swap). Re-measure whenever it does, or the
+      // pin engages early and the section sits on top of what is still scrolling past.
+      let t = 0;
+      const remeasure = () => {
+        window.clearTimeout(t);
+        t = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+      };
+      const ro = new ResizeObserver(remeasure);
+      const spacer = section.parentElement;
+      for (const el of Array.from(document.querySelectorAll("main > *, main > div > *"))) {
+        if (el !== section && el !== spacer && !el.contains(section)) ro.observe(el);
+      }
+      void document.fonts?.ready.then(remeasure);
+      window.addEventListener("load", remeasure);
       cleanup = () => {
+        window.clearTimeout(t);
+        ro.disconnect();
+        window.removeEventListener("load", remeasure);
         lenis?.off("scroll", onLenis);
         ctx.revert();
       };

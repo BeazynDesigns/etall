@@ -77,7 +77,10 @@ export function LocalShowreel() {
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             className="absolute inset-0 size-full object-cover"
-          />
+          >
+            {/* The reel is silent: the captions track says so. */}
+            <track kind="captions" src="/media/captions/no-speech.vtt" srcLang="en" label="English" />
+          </video>
           <button
             type="button"
             onClick={toggle}

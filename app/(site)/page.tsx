@@ -56,6 +56,12 @@ export default async function HomePage() {
           <SelectedWork work={work} />
         </Suspense>
       </div>
+      {/* Proof straight after the work: what clients say about it (hidden until there are approved quotes). */}
+      <div className="cv-auto">
+        <Suspense>
+          <Proof clients={[]} stats={stats} testimonials={testimonials} />
+        </Suspense>
+      </div>
       {/* No content-visibility here: the tiles are ~3000px tall on phones, far beyond the
           1000px placeholder, and the dark chapter below would paint over them until rendered. */}
       <WhatWeMake services={services} />
@@ -65,11 +71,6 @@ export default async function HomePage() {
       </Suspense>
       <div className="cv-auto">
         <HowItWorks />
-      </div>
-      <div className="cv-auto">
-        <Suspense>
-          <Proof clients={[]} stats={stats} testimonials={testimonials} />
-        </Suspense>
       </div>
       <div className="cv-auto">
         <FaqList faqs={faqs} title="Good to know" id="home-faqs" />

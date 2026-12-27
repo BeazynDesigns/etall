@@ -29,8 +29,9 @@ export type Img = {
   lqip?: string;
   art?: Art;
 };
-/** `video` is a local MP4 under /public, for clips that are not on Mux. */
-export type Media = { image: Img; muxPlaybackId?: string; video?: string; hasSpeech?: boolean };
+/** `video` is a local MP4 under /public, for clips that are not on Mux. `audio`: the clip has a
+    soundtrack worth hearing, so it gets a sound toggle (it still starts muted). */
+export type Media = { image: Img; muxPlaybackId?: string; video?: string; hasSpeech?: boolean; audio?: boolean };
 export type Stat = { value: string; label: string };
 export type Link = { label: string; href: string };
 

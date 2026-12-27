@@ -11,7 +11,11 @@ import { CHAPTER_COUNT, current, panel, panelAt } from "./timeline";
 const DrawingScene = dynamic(() => import("./DrawingScene"), { ssr: false });
 
 const CHAPTERS = [
-  { label: "Design", title: "Every business starts as a sketch.", body: "We find the shape of the idea before anything is built." },
+  {
+    label: "Design",
+    title: "Every business starts as a sketch.",
+    body: "Everything we make starts as a line on a page: we find the shape of the idea before anything is built.",
+  },
   { label: "Brand", title: "Then it gets a face.", body: "An identity people remember, and trust on sight." },
   { label: "Structure", title: "Structure lets it grow.", body: "Strategy and systems that hold when the business doubles." },
   { label: "Exposure", title: "Exposure gets it seen.", body: "Campaigns and content that reach the right people." },
@@ -132,7 +136,7 @@ export function BusinessByDesign() {
               ref={(n) => {
                 panels.current[0] = n;
               }}
-              className="absolute inset-x-0 bottom-[14svh] max-w-3xl lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2"
+              className="pointer-events-auto absolute inset-x-0 bottom-[calc(12svh+3rem)] md:bottom-[12svh] max-w-3xl lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2"
             >
               <p className="label-mono text-white/55">
                 Beazyn <span className="tracking-normal text-white/40 normal-case">/ˈbiː.zaɪn/</span>
@@ -142,10 +146,19 @@ export function BusinessByDesign() {
                 <br />
                 <em className="text-signal not-italic">+</em> Design.
               </h1>
-              <p className="mt-6 max-w-md text-lead text-white/65">
-                Two words, drawn together. Everything we make starts as a line on a page.
+              <p className="mt-6 max-w-lg text-lead text-white/70">
+                We design brands, build websites and apps, and print your merch. One team in Lagos, working with
+                clients anywhere.
               </p>
-              <p className="mt-10 flex items-center gap-3 label-mono text-white/45">
+              <div className="mt-7 flex flex-wrap gap-2.5 md:mt-8 md:gap-3">
+                <Button href={START_HREF} className="md:h-14 md:px-7 md:text-body">
+                  Start a project
+                </Button>
+                <Button href="/work" variant="ghost" className="md:h-14 md:px-7 md:text-body">
+                  See our work
+                </Button>
+              </div>
+              <p className="mt-10 hidden items-center gap-3 label-mono text-white/45 lg:flex">
                 <span className="relative block h-8 w-px overflow-hidden bg-white/15">
                   <span className="bbd-cue absolute inset-x-0 top-0 h-1/2 bg-white/70" />
                 </span>
@@ -179,7 +192,7 @@ export function BusinessByDesign() {
                 panels.current[CHAPTER_COUNT + 1] = n;
               }}
               style={{ opacity: 0, visibility: "hidden" }}
-              className="pointer-events-auto absolute inset-x-0 bottom-[10svh] max-w-2xl lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2"
+              className="pointer-events-auto absolute inset-x-0 bottom-[calc(10svh+3rem)] md:bottom-[10svh] max-w-2xl lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2"
             >
               <p className="label-mono text-white/55">Beazyn</p>
               <h2 className="mt-5 text-display">
@@ -189,11 +202,11 @@ export function BusinessByDesign() {
                 Five lines, one idea. Let&apos;s draw yours.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <Button href={START_HREF} size="lg">
+                <Button href={START_HREF} className="md:h-14 md:px-7 md:text-body">
                   Start a project
                 </Button>
-                <Button href="/work" variant="ghost" size="lg">
-                  See the work
+                <Button href="/work" variant="ghost" className="md:h-14 md:px-7 md:text-body">
+                  See our work
                 </Button>
               </div>
             </div>

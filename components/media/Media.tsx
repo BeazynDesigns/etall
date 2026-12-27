@@ -111,19 +111,23 @@ export function MediaFill({
   sizes,
   priority,
   className,
+  still,
 }: {
   media: MediaT;
   sizes: string;
   priority?: boolean;
   className?: string;
+  /** Picture only, no clip: for thumbnails and previews too small to be worth a video download. */
+  still?: boolean;
 }) {
   return (
     <>
       <Picture image={media.image} sizes={sizes} priority={priority} className={className} />
-      {(media.muxPlaybackId || media.video) && (
+      {!still && (media.muxPlaybackId || media.video) && (
         <LoopVideo
           playbackId={media.muxPlaybackId}
           src={media.video}
+          audio={media.audio}
           label={media.image.alt}
           className={cn("absolute inset-0 size-full object-cover", className)}
         />

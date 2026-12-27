@@ -41,14 +41,26 @@ export function SiteFooter({ settings }: { settings: Settings }) {
             Let’s build <em className="accent">something.</em>
           </SplitLines>
         </Link>
-        <Magnetic>
-          <a
-            href={`mailto:${settings.email}`}
-            className="text-lead underline decoration-rule decoration-1 underline-offset-[0.25em] transition-colors hover:decoration-current md:mb-3"
-          >
-            {settings.email}
-          </a>
-        </Magnetic>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:mb-3">
+          <Magnetic>
+            <a
+              href={`mailto:${settings.email}`}
+              className="text-lead underline decoration-rule decoration-1 underline-offset-[0.25em] transition-colors hover:decoration-current"
+            >
+              {settings.email}
+            </a>
+          </Magnetic>
+          {settings.calLink && (
+            <a
+              href={settings.calLink}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-pill bg-fg px-5 text-small font-medium text-bg"
+            >
+              Book a call <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
       </section>
 
       {/* Three short columns */}

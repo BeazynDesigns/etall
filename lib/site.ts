@@ -15,8 +15,14 @@ export const site = {
     { display: "+234 704 444 8894", href: "tel:+2347044448894" },
     { display: "+234 707 300 0029", href: "tel:+2347073000029" },
   ],
-  /** WhatsApp chat (dial format). */
+  /** WhatsApp chat (dial format) and the message it opens with. */
   whatsapp: "+2347073000029",
+  whatsappMessage: "Hello Beazyn, I'd like to talk about a project. I need help with: ",
+  /**
+   * Booking calendar (Cal.com, Calendly or Google appointment page) for every "Book a call".
+   * Set NEXT_PUBLIC_CAL_LINK, or put the link here. Until then booking falls back to email.
+   */
+  calLink: process.env.NEXT_PUBLIC_CAL_LINK || null,
   address: {
     street: "",
     locality: "Lekki",
@@ -41,9 +47,12 @@ export const primaryNav = [
   { label: "Work", href: "/work", glyph: "work" },
   { label: "Services", href: "/services", glyph: "services" },
   { label: "Studio", href: "/studio", glyph: "studio" },
-  { label: "Insights", href: "/insights", glyph: "insights" },
+  // Insights returns to the menu once three real articles are live (see INSIGHTS_MIN_ARTICLES).
   { label: "Make", href: "/make", glyph: "make", endorsement: "Beazify" },
 ] as const;
+
+/** Insights is listed (menu, sitemap, search engines) only once this many articles are published. */
+export const INSIGHTS_MIN_ARTICLES = 3;
 
 /** Main conversion route (brief §5.7). Built in Phase 7. */
 export const START_HREF = "/start";

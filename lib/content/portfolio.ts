@@ -58,14 +58,10 @@ const full = (image: Img): SolutionBlock => ({ _type: "imageBlock", _key: key(),
 const wide = (image: Img): SolutionBlock => ({ _type: "imageBlock", _key: key(), image, width: "wide" });
 const inset = (image: Img): SolutionBlock => ({ _type: "imageBlock", _key: key(), image, width: "inset" });
 const pair = (left: Img, right: Img): SolutionBlock => ({ _type: "imagePair", _key: key(), left, right });
-/** A screen recording of the live site (scripts/case-captures), over its poster frame. */
-const clip = (name: string) => `/media/work/mdb-luxury/${name}.mp4`;
-const film = (name: "hero" | "build" | "atelier" | "rail" | "concierge", caption: string): SolutionBlock => ({
-  _type: "videoBlock",
-  _key: key(),
-  media: { image: photo(W["mdb-luxury"][name], caption), video: clip(name) },
-  caption,
-});
+/** A frame from a screen recording of the live MDB site (scripts/case-captures). Only the laptop
+    film plays on that page; the other moments are stills, to keep the page light. */
+const still = (name: "hero" | "build" | "atelier" | "rail" | "concierge", alt: string): SolutionBlock =>
+  wide(photo(W["mdb-luxury"][name], alt));
 
 type Entry = Omit<CaseStudy, "services" | "process" | "results" | "challenge" | "next"> & {
   featured?: boolean;
@@ -77,6 +73,7 @@ const ENTRIES: Entry[] = [
     slug: "mdb-luxury",
     title: "A luxury house you can unwrap online",
     client: "Maison De Bethany (MDB Luxury)",
+    clientWebsite: "https://maisondebethany.com",
     disciplines: ["web", "ai"],
     industry: "retail",
     featured: true,
@@ -85,7 +82,6 @@ const ENTRIES: Entry[] = [
         W["mdb-luxury"].cover,
         "The MDB Luxury home page: a full-screen slider of bespoke shopping, fashion sourcing, gifting and concierge",
       ),
-      video: clip("cover"),
     },
     snapshot: {
       challenge:
@@ -98,29 +94,41 @@ const ENTRIES: Entry[] = [
       text(
         "Scope",
         "Design and development of the MDB Luxury website by Maison De Bethany: home, hampers, corporate gifting, concierge, collections and the maison, plus Bethany, an AI concierge, and WhatsApp on every page.",
-        "The clips below are recorded from the site itself: real scrolling, real clicks, nothing rendered after the fact.",
+        "The film below is recorded from the site itself: real scrolling, real clicks, nothing rendered after the fact.",
       ),
-      film("hero", "The opening slider: four services, each with its own scene, a magnetic call to action and a custom cursor."),
+      {
+        _type: "videoBlock",
+        _key: key(),
+        media: {
+          image: photo(W["mdb-luxury"].laptop, "maisondebethany.com playing on a laptop"),
+          video: "/media/work/mdb-luxury/laptop.mp4",
+        },
+        caption: "A walk through the live site at maisondebethany.com.",
+      },
+      still(
+        "hero",
+        "The opening slider: four services, each with its own scene, a magnetic call to action and a custom cursor.",
+      ),
       text(
         "Built to impress",
         "The first scroll builds the gift. Behind scaffolding and a crane, a crew of tiny workers raise an MDB parcel stacked with gifts, while a counter runs from 0 to 100% and the line settles: Gifts that build lasting impressions.",
       ),
-      film("build", "Scroll drives the build, from “Laying foundations” to “Topped out”."),
+      still("build", "Scroll drives the build, from “Laying foundations” to “Topped out”."),
       text(
         "The atelier",
         "Watch a hamper come together: a real-time 3D hamper that packs itself as you scroll, from the case and the selection to sealed, ribbon and bow, and ready to leave in awe. Visitors choose the finish of the case and the colour of the ribbon, then drag to turn it.",
       ),
-      film("atelier", "Scroll to pack, pick a finish and a ribbon, drag to turn."),
+      still("atelier", "Scroll to pack, pick a finish and a ribbon, drag to turn."),
       text(
         "Six ways to indulge",
         "The services run sideways in a pinned rail, so a vertical scroll turns into a slow walk past each one.",
       ),
-      film("rail", "The pinned services rail, moved by an ordinary scroll."),
+      still("rail", "The pinned services rail, moved by an ordinary scroll."),
       text(
         "Bethany, the concierge",
         "An AI concierge sits beside WhatsApp on every page. Ask it for a hamper, a corporate order or a sourcing request, and it answers in the house's voice and points to the right next step.",
       ),
-      film("concierge", "Asking Bethany to curate a corporate hamper."),
+      still("concierge", "Asking Bethany to curate a corporate hamper."),
       {
         _type: "deviceMockup",
         _key: key(),
@@ -216,7 +224,16 @@ const ENTRIES: Entry[] = [
         "Scope",
         "Website design for ProvidusBank, from the home page and its Providus Switch campaign to the about, team and contact pages, delivered with Formats Nigeria.",
       ),
-      full(shot(W.providusbank.pages, "Several ProvidusBank website pages shown in perspective")),
+      {
+        _type: "videoBlock",
+        _key: key(),
+        media: {
+          image: photo(W.providusbank.tvc, "ProvidusBank TV commercial"),
+          video: "/media/work/providusbank/tvc.mp4",
+          audio: true,
+        },
+        caption: "The ProvidusBank TV commercial.",
+      },
       wide(photo(W.providusbank["pages-perspective"], "ProvidusBank pages, including the Switch home page")),
     ],
     credits: [FORMATS],
@@ -278,17 +295,25 @@ const ENTRIES: Entry[] = [
     industry: "media",
     featured: true,
     media: {
-      image: shot(
-        W["nathaniel-bassey"].website,
-        "nathanielbassey.com on a laptop, opening on a concert hero image",
+      image: photo(
+        W["nathaniel-bassey"].home,
+        "The nathanielbassey.com home page, opening on a live concert medley",
       ),
     },
     solution: [
       text(
         "Scope",
-        "The logo and the official website for the gospel artist Nathaniel Bassey: profile, albums, videos, blog and bookings, with music playing from the home page.",
+        "The logo and the official website for the gospel artist Nathaniel Bassey: profile, discography, videos, the Hallelujah Challenge, news and bookings, with song previews that keep playing as you browse, and an app-like experience on phones.",
       ),
-      full(photo(W["nathaniel-bassey"]["website-detail"], "nathanielbassey.com shown on a laptop")),
+      {
+        _type: "videoBlock",
+        _key: key(),
+        media: {
+          image: photo(W["nathaniel-bassey"].laptop, "nathanielbassey.com playing on a laptop"),
+          video: "/media/work/nathaniel-bassey/laptop.mp4",
+        },
+        caption: "A walk through the live site, recorded in the browser.",
+      },
     ],
     credits: [{ name: "Beazyn", role: "Logo, web design and development" }],
   },

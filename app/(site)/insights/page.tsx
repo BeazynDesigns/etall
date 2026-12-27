@@ -10,14 +10,19 @@ import { PageHeader } from "@/components/page/PageHeader";
 import { getArticles } from "@/lib/content";
 import { getSettings } from "@/lib/content/settings";
 import { breadcrumbs, JsonLd } from "@/lib/seo/JsonLd";
-import { START_HREF } from "@/lib/site";
+import { INSIGHTS_MIN_ARTICLES, START_HREF } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Insights",
-  description:
-    "Articles, reports and Africa market notes from Beazyn on brand, product, AI and making things.",
-  alternates: { canonical: "/insights" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const articles = await getArticles();
+  return {
+    title: "Insights",
+    description:
+      "Articles, reports and Africa market notes from Beazyn on brand, product, AI and making things.",
+    alternates: { canonical: "/insights" },
+    // Kept out of search until it has enough real articles (it is out of the menu until then too).
+    robots: articles.length >= INSIGHTS_MIN_ARTICLES ? undefined : { index: false, follow: true },
+  };
+}
 
 export default async function InsightsPage() {
   const [articles, settings] = await Promise.all([getArticles(), getSettings()]);

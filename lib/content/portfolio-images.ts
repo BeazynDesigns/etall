@@ -30,6 +30,7 @@ import i_mdb_luxury__atelier from "@/assets/work/mdb-luxury/atelier.webp";
 import i_mdb_luxury__build from "@/assets/work/mdb-luxury/build.webp";
 import i_mdb_luxury__concierge from "@/assets/work/mdb-luxury/concierge.webp";
 import i_mdb_luxury__cover from "@/assets/work/mdb-luxury/cover.webp";
+import i_mdb_luxury__laptop from "@/assets/work/mdb-luxury/laptop.webp";
 import i_mdb_luxury__hero from "@/assets/work/mdb-luxury/hero.webp";
 import i_mdb_luxury__mobile_build from "@/assets/work/mdb-luxury/mobile-build.webp";
 import i_mdb_luxury__mobile_concierge from "@/assets/work/mdb-luxury/mobile-concierge.webp";
@@ -42,13 +43,15 @@ import i_music_banq__app from "@/assets/work/music-banq/app.webp";
 import i_music_promotion__campaign from "@/assets/work/music-promotion/campaign.webp";
 import i_music_promotion__jesus_everywhere from "@/assets/work/music-promotion/jesus-everywhere.webp";
 import i_music_promotion__peace_ige from "@/assets/work/music-promotion/peace-ige.webp";
+import i_nathaniel_bassey__home from "@/assets/work/nathaniel-bassey/home.webp";
+import i_nathaniel_bassey__laptop from "@/assets/work/nathaniel-bassey/laptop.webp";
 import i_nathaniel_bassey__website_detail from "@/assets/work/nathaniel-bassey/website-detail.webp";
 import i_nathaniel_bassey__website from "@/assets/work/nathaniel-bassey/website.webp";
 import i_print__going_above_magazine from "@/assets/work/print/going-above-magazine.webp";
 import i_print__motherhood_book from "@/assets/work/print/motherhood-book.webp";
 import i_print__wedding_passport from "@/assets/work/print/wedding-passport.webp";
 import i_providusbank__pages_perspective from "@/assets/work/providusbank/pages-perspective.webp";
-import i_providusbank__pages from "@/assets/work/providusbank/pages.webp";
+import i_providusbank__tvc from "@/assets/work/providusbank/tvc.webp";
 import i_providusbank__website from "@/assets/work/providusbank/website.webp";
 import i_purplepay__app from "@/assets/work/purplepay/app.webp";
 import i_qube_mfb__app_family from "@/assets/work/qube-mfb/app-family.webp";
@@ -127,6 +130,7 @@ export const W = {
     posters: i_movie_and_album_art__posters,
   },
   "mdb-luxury": {
+    laptop: i_mdb_luxury__laptop,
     atelier: i_mdb_luxury__atelier,
     build: i_mdb_luxury__build,
     concierge: i_mdb_luxury__concierge,
@@ -151,6 +155,8 @@ export const W = {
     "peace-ige": i_music_promotion__peace_ige,
   },
   "nathaniel-bassey": {
+    home: i_nathaniel_bassey__home,
+    laptop: i_nathaniel_bassey__laptop,
     "website-detail": i_nathaniel_bassey__website_detail,
     website: i_nathaniel_bassey__website,
   },
@@ -161,7 +167,7 @@ export const W = {
   },
   providusbank: {
     "pages-perspective": i_providusbank__pages_perspective,
-    pages: i_providusbank__pages,
+    tvc: i_providusbank__tvc,
     website: i_providusbank__website,
   },
   purplepay: {

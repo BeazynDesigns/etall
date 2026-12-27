@@ -20,6 +20,7 @@ import {
 import { BEAZIFY_CATALOG } from "./beazify-catalog";
 import { BEAZIFY_IMAGE } from "./beazify-images";
 import { TEAM } from "./team";
+import { TESTIMONIALS } from "./testimonials";
 import * as demo from "./demo";
 import {
   portfolioCaseStudy,
@@ -28,7 +29,7 @@ import {
   portfolioForService,
   portfolioWork,
 } from "./portfolio";
-import { GENERAL_FAQS, SERVICES } from "./services";
+import { GENERAL_FAQS, SERVICE_GUIDE, SERVICES } from "./services";
 import { STUDIO } from "./studio";
 import type {
   Article,
@@ -185,13 +186,27 @@ export async function getCaseStudySlugs(): Promise<string[]> {
   return portfolioWork.map((w) => w.slug);
 }
 
+/** A bundled, approved client quote for this project, when the case study has none of its own. */
+function stripProject(q: (typeof TESTIMONIALS)[number]): Testimonial {
+  const t = { ...q };
+  delete t.project;
+  return t;
+}
+
+function withBundledQuote(c: CaseStudy | null): CaseStudy | null {
+  if (!c || c.testimonial) return c;
+  const q = TESTIMONIALS.find((t) => t.project === c.slug);
+  if (!q) return c;
+  return { ...c, testimonial: stripProject(q) };
+}
+
 export async function getCaseStudy(slug: string): Promise<CaseStudy | null> {
   const c = await sanityFetch({
     query: CASE_STUDY_QUERY,
     params: { slug },
     tags: ["caseStudy", `caseStudy:${slug}`],
   });
-  if (!c) return portfolioCaseStudy(slug);
+  if (!c) return withBundledQuote(portfolioCaseStudy(slug));
 
   const solution: SolutionBlock[] = (c.solution ?? []).flatMap((b): SolutionBlock[] => {
     const key = (b as { _key: string })._key;
@@ -326,9 +341,9 @@ export async function getServices(): Promise<Service[]> {
       title: s.title ?? "",
       promise: s.promise ?? "",
       deliverables: s.deliverables ?? [],
-      timeline: s.timeline ?? undefined,
-      // Prices are not published (owner's decision); every project is quoted after a call.
-      startingPrice: undefined,
+      timeline: s.timeline ?? SERVICE_GUIDE[s.slug as ServiceSlug]?.timeline,
+      // Starting prices are bundled (SERVICE_GUIDE) once the owner supplies them; projects are still quoted.
+      startingPrice: SERVICE_GUIDE[s.slug as ServiceSlug]?.startingPrice,
       poweredByBeazify: Boolean(s.poweredByBeazify),
     }));
   return SERVICES;
@@ -349,8 +364,8 @@ export async function getService(slug: string): Promise<ServiceDetail | null> {
     title: s.title ?? "",
     promise: s.promise ?? "",
     deliverables: s.deliverables ?? [],
-    timeline: s.timeline ?? undefined,
-    startingPrice: undefined,
+    timeline: s.timeline ?? SERVICE_GUIDE[s.slug as ServiceSlug]?.timeline,
+    startingPrice: SERVICE_GUIDE[s.slug as ServiceSlug]?.startingPrice,
     poweredByBeazify: Boolean(s.poweredByBeazify),
     problem: paragraphs(s.problem as Block[]),
     processSteps: (s.processSteps ?? []).map((p) => ({ title: p.title ?? "", body: p.body ?? undefined })),
@@ -401,6 +416,7 @@ export async function getTestimonials(): Promise<Testimonial[]> {
       company: t.company ?? "",
       photo: t.photo ? img(t.photo as SImg) : undefined,
     }));
+  if (TESTIMONIALS.length) return TESTIMONIALS.map(stripProject);
   return isPreview ? demo.demoTestimonials : [];
 }
 

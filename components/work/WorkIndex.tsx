@@ -205,7 +205,7 @@ function WorkList({ work }: { work: WorkCardT[] }) {
               className="group grid grid-cols-[4.5rem_1fr] items-center gap-4 py-4 md:grid-cols-12 md:gap-(--gutter) md:py-7"
             >
               <span className="relative aspect-square overflow-hidden rounded-[14px] bg-surface md:hidden">
-                <MediaFill media={w.media} sizes="72px" />
+                <MediaFill media={w.media} sizes="72px" still />
               </span>
               <span className="flex flex-col gap-1 md:col-span-7">
                 <span className="font-display text-h3 transition-colors group-hover:text-accent">
@@ -238,7 +238,7 @@ function WorkList({ work }: { work: WorkCardT[] }) {
               hover === w.slug ? "scale-100 opacity-100" : "scale-90 opacity-0",
             )}
           >
-            <MediaFill media={w.media} sizes="288px" />
+            <MediaFill media={w.media} sizes="288px" still />
           </div>
         ))}
       </div>

@@ -28,8 +28,8 @@ const JOBS = [
   [a(19), "hallelujah-challenge", "website", { trim: true }],
   [a(23), "nathaniel-bassey", "website", { trim: true }],
   [p("nathaniel-bassey"), "nathaniel-bassey", "website-detail", {}],
-  [a(26), "providusbank", "website", { trim: true }],
-  [p("providusbank-website"), "providusbank", "pages", {}],
+  // The laptop alone: the mug and notebook beside it are cleared (see `keepCentred`).
+  [a(26), "providusbank", "website", { trim: true, keepCentred: 553 }],
   [l("project/gallery-2.jpg"), "providusbank", "pages-perspective", {}],
   [a(20), "qube-mfb", "app", { trim: true }],
   [l("project/gallery-1.jpg"), "qube-mfb", "app-family", {}],
@@ -124,6 +124,19 @@ for (const [src, project, file, opt] of JOBS) {
       })),
     );
     img = sharp(await sharp(base).composite(patches).png().toBuffer());
+  }
+  if (opt.keepCentred) {
+    // Keep only the subject centred on x = keepCentred (a symmetric laptop): each row's right
+    // edge, mirrored, gives its left edge, and anything further left (props beside it) is cleared.
+    const { data, info } = await img.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const C = opt.keepCentred;
+    for (let y = 0; y < info.height; y++) {
+      let r = -1;
+      for (let x = info.width - 1; x >= 0; x--) if (data[(y * info.width + x) * 4 + 3] > 20) { r = x; break; }
+      if (r < C) continue;
+      for (let x = 0; x < 2 * C - r - 3; x++) data[(y * info.width + x) * 4 + 3] = 0;
+    }
+    img = sharp(await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer());
   }
   if (opt.trim) {
     // Trim fully transparent margins only; keep a little air around the subject.

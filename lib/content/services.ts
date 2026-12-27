@@ -1,16 +1,23 @@
-import type { Faq, ServiceDetail } from "./types";
+import type { Faq, ServiceDetail, ServiceSlug } from "./types";
 
 /**
  * REAL SERVICES. What Beazyn offers, from the 2026 company profile's service families, written
  * as site copy. Used in every mode until services are published in Sanity.
  *
- * Prices are deliberately not published (owner's decision): every project gets a fixed quote
- * after a short call. Timelines are left out until the owner confirms typical ranges.
+ * Every project gets a fixed quote after a short call. Starting prices and usual timelines are
+ * published per service once the owner supplies them (SERVICE_GUIDE below).
  */
 
 const faq = (question: string, ...answer: string[]): Faq => ({ question, answer });
 
-export const SERVICES: Omit<ServiceDetail, "work">[] = [
+/**
+ * COST AND TIME GUIDANCE per service (owner to supply). A starting price in naira and a usual
+ * timeline, e.g. { startingPrice: 1500000, timeline: "4–6 weeks" }. Each shows on its service
+ * page beside the fixed-quote promise, only once set. Leave a field out to keep it hidden.
+ */
+export const SERVICE_GUIDE: Partial<Record<ServiceSlug, { startingPrice?: number; timeline?: string }>> = {};
+
+const BASE_SERVICES: Omit<ServiceDetail, "work">[] = [
   {
     slug: "brand",
     title: "Brand",
@@ -192,6 +199,8 @@ export const SERVICES: Omit<ServiceDetail, "work">[] = [
 ];
 
 /** Questions people ask before they get in touch. Shown on the home and services pages. */
+export const SERVICES: Omit<ServiceDetail, "work">[] = BASE_SERVICES.map((x) => ({ ...x, ...SERVICE_GUIDE[x.slug] }));
+
 export const GENERAL_FAQS: Faq[] = [
   faq(
     "What does Beazyn do?",

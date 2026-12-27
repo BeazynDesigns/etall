@@ -1,3 +1,4 @@
+import { formatNaira } from "@/lib/content/labels";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -74,6 +75,12 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </PageHeader>
 
       <section aria-label="At a glance" className="grid-site gap-y-6 border-y border-rule py-8">
+        {s.startingPrice && (
+          <p className="col-span-2 md:col-span-2 lg:col-span-3">
+            <span className="block label-mono text-muted">Starts from</span>
+            {formatNaira(s.startingPrice)}
+          </p>
+        )}
         {s.timeline && (
           <p className="col-span-2 md:col-span-2 lg:col-span-3">
             <span className="block label-mono text-muted">Typical timeline</span>

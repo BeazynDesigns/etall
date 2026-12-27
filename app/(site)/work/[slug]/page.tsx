@@ -257,27 +257,36 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </section>
       )}
 
-      {c.results.length > 0 && (
-        <section id="results" aria-labelledby="results-h" className="py-section">
+      {(c.results.length > 0 || c.testimonial) && (
+        <section
+          id="results"
+          aria-label={c.results.length ? undefined : "What the client says"}
+          aria-labelledby={c.results.length ? "results-h" : undefined}
+          className="py-section"
+        >
           <TrackOnView event="case_study_complete" props={{ slug }}>
-            <h2 id="results-h" className="container-site text-h2">
-              Results
-            </h2>
-            <dl className="grid-site mt-12 gap-y-10">
-              {c.results.map((r) => (
-                <div
-                  key={r.label}
-                  className="col-span-2 flex flex-col gap-2 border-t border-rule pt-5 md:col-span-3 lg:col-span-3"
-                >
-                  <dt className="order-2 text-body text-muted">{r.label}</dt>
-                  <dd className="order-1 font-display text-h1">
-                    <StatCounter value={r.value} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            {c.results.length > 0 && (
+              <>
+                <h2 id="results-h" className="container-site text-h2">
+                  Results
+                </h2>
+                <dl className="grid-site mt-12 gap-y-10">
+                  {c.results.map((r) => (
+                    <div
+                      key={r.label}
+                      className="col-span-2 flex flex-col gap-2 border-t border-rule pt-5 md:col-span-3 lg:col-span-3"
+                    >
+                      <dt className="order-2 text-body text-muted">{r.label}</dt>
+                      <dd className="order-1 font-display text-h1">
+                        <StatCounter value={r.value} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            )}
             {c.testimonial && (
-              <Reveal className="container-site mt-20">
+              <Reveal className={c.results.length ? "container-site mt-20" : "container-site"}>
                 <figure className="mx-auto flex max-w-4xl flex-col gap-8">
                   <blockquote className="font-display text-h2">
                     <p>&ldquo;{c.testimonial.quote}&rdquo;</p>

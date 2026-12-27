@@ -27,6 +27,11 @@ const PLATFORM_NAMES: Record<string, string> = {
   tiktok: "TikTok",
 };
 
+/** A WhatsApp chat link that opens with a ready-typed first message. */
+function waLink(number: string) {
+  return `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(site.whatsappMessage)}`;
+}
+
 /** Verified facts from lib/site.ts, used until (and wherever) Sanity is empty. */
 const fallback: Settings = {
   name: site.name,
@@ -35,10 +40,10 @@ const fallback: Settings = {
   description: site.description,
   email: site.email,
   phones: site.phones.map((p) => ({ ...p })),
-  whatsappHref: `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`,
+  whatsappHref: waLink(site.whatsapp),
   address: { ...site.address, mapUrl: null },
   socials: site.socials.map((s) => ({ ...s })),
-  calLink: null,
+  calLink: site.calLink,
   beazify: { url: site.beazify.url, oneLiner: site.beazify.oneLiner, referralCode: null },
 };
 
@@ -59,7 +64,7 @@ export async function getSettings(): Promise<Settings> {
     description: s.description ?? fallback.description,
     email: s.email ?? fallback.email,
     phones: phones.length ? phones : fallback.phones,
-    whatsappHref: s.whatsapp ? `https://wa.me/${s.whatsapp.replace(/\D/g, "")}` : fallback.whatsappHref,
+    whatsappHref: s.whatsapp ? waLink(s.whatsapp) : fallback.whatsappHref,
     address: {
       street: s.address?.street ?? fallback.address.street,
       locality: s.address?.locality ?? fallback.address.locality,
@@ -68,7 +73,7 @@ export async function getSettings(): Promise<Settings> {
       mapUrl: s.address?.mapUrl ?? null,
     },
     socials: socials.length ? socials : fallback.socials,
-    calLink: s.calLink ?? null,
+    calLink: s.calLink ?? fallback.calLink,
     beazify: {
       url: s.beazifyUrl ?? fallback.beazify.url,
       oneLiner: s.beazifyOneLiner ?? fallback.beazify.oneLiner,

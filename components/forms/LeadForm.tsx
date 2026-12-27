@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Field } from "@/components/ui/Field";
-import { BUDGETS, TIMELINES } from "@/lib/leads";
+import { budgetsFor, currencyOf, TIMELINES } from "@/lib/leads";
+import { CurrencyToggle, useBudgetCurrency } from "./CurrencyToggle";
 import { track } from "@/lib/analytics/track";
 import { cn } from "@/lib/utils/cn";
 
@@ -27,6 +28,7 @@ export function LeadForm({
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
   const [error, setError] = useState("");
   const [budget, setBudget] = useState<string | undefined>();
+  const [currency, setCurrency] = useBudgetCurrency();
   const [timeline, setTimeline] = useState<string | undefined>();
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -100,9 +102,18 @@ export function LeadForm({
       {source === "start-form" && (
         <>
           <fieldset className="mb-4 flex flex-col gap-3">
-            <legend className="mb-2 label-mono text-muted">Budget</legend>
+            <legend className="mb-2 flex w-full items-center justify-between gap-4">
+              <span className="label-mono text-muted">Budget</span>
+              <CurrencyToggle
+                value={currency}
+                onChange={(c) => {
+                  setCurrency(c);
+                  if (currencyOf(budget) && currencyOf(budget) !== c) setBudget(undefined);
+                }}
+              />
+            </legend>
             <div className="flex flex-wrap gap-2">
-              {BUDGETS.map((b) => (
+              {budgetsFor(currency).map((b) => (
                 <button
                   key={b}
                   type="button"
