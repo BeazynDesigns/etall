@@ -14,8 +14,9 @@ import { breadcrumbs, JsonLd } from "@/lib/seo/JsonLd";
 import { START_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Studio",
-  description: "Beazyn is a brand and technology studio in Lagos: the team, how we work and what we believe.",
+  title: "About our Lagos brand and technology studio",
+  description:
+    "Meet Beazyn, a brand and technology studio in Lekki, Lagos: the team, how we work and what we believe, from strategy and design to software and print.",
   alternates: { canonical: "/studio" },
 };
 

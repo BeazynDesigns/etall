@@ -230,7 +230,6 @@ const ENTRIES: Entry[] = [
         media: {
           image: photo(W.providusbank.tvc, "ProvidusBank TV commercial"),
           video: "/media/work/providusbank/tvc.mp4",
-          audio: true,
         },
         caption: "The ProvidusBank TV commercial.",
       },
@@ -288,6 +287,7 @@ const ENTRIES: Entry[] = [
   },
   {
     slug: "nathaniel-bassey",
+    seo: { title: "Nathaniel Bassey logo and website case study" },
     title: "An official home for a worship voice",
     client: "Nathaniel Bassey",
     clientWebsite: "https://nathanielbassey.com",
@@ -434,6 +434,7 @@ const ENTRIES: Entry[] = [
   },
   {
     slug: "food-delivery-app",
+    seo: { title: "Food delivery app design case study" },
     title: "Order, relax, and we deliver, fast",
     client: "Food delivery platform",
     disciplines: ["app"],
@@ -536,6 +537,7 @@ const ENTRIES: Entry[] = [
   },
   {
     slug: "print",
+    seo: { title: "Book, magazine and invitation printing" },
     title: "Books, magazines and invitations, off the press",
     client: "Publishing & events",
     disciplines: ["print"],
@@ -703,6 +705,7 @@ const ENTRIES: Entry[] = [
   },
   {
     slug: "mtn-experience-centre",
+    seo: { title: "Experience centre 3D concept visualisation" },
     title: "An experience centre, before a brick is laid",
     client: "Concept visualisation",
     disciplines: ["brand"],
@@ -723,6 +726,7 @@ const ENTRIES: Entry[] = [
   },
   {
     slug: "event-set-up",
+    seo: { title: "Event set-up and arena branding" },
     title: "Arenas built and branded overnight",
     client: "Events",
     disciplines: ["campaign"],
@@ -742,6 +746,7 @@ const ENTRIES: Entry[] = [
   },
   {
     slug: "movie-and-album-art",
+    seo: { title: "Movie poster and album cover design" },
     title: "Posters and covers that sell the story",
     client: "Film & music",
     disciplines: ["campaign", "brand"],

@@ -8,7 +8,7 @@ import { getSettings } from "@/lib/content/settings";
 import { breadcrumbs, JsonLd } from "@/lib/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Start a project",
+  title: "Start a project: brief us on your brand or site",
   description:
     "Turn your idea into a project brief in about three minutes with Signal, or send us a short form. A strategist replies within one working day.",
   alternates: { canonical: "/start" },

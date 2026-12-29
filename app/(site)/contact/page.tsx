@@ -11,7 +11,7 @@ import { breadcrumbs, JsonLd } from "@/lib/seo/JsonLd";
 import { START_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact our design studio in Lekki, Lagos",
   description: "Email, call or WhatsApp Beazyn in Lekki, Lagos. We reply within one working day.",
   alternates: { canonical: "/contact" },
 };

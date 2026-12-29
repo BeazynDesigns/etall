@@ -12,7 +12,7 @@ import { START_HREF } from "@/lib/site";
 import { cn } from "@/lib/utils/cn";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Branding, web, app and print services in Lagos",
   description:
     "Brand strategy and identity, websites and apps, AI products, campaigns, and print and merchandise with Beazify. One studio in Lagos.",
   alternates: { canonical: "/services" },

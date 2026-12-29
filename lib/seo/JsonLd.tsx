@@ -8,7 +8,9 @@ export function JsonLd({ data }: { data: Record<string, unknown> | Record<string
   );
 }
 
-export const SITE_URL = "https://beazyn.com";
+import { site } from "@/lib/site";
+
+export const SITE_URL: string = site.url;
 
 export const breadcrumbs = (items: { name: string; path: string }[]) => ({
   "@context": "https://schema.org",

@@ -20,6 +20,11 @@ export const SERVICE_GUIDE: Partial<Record<ServiceSlug, { startingPrice?: number
 const BASE_SERVICES: Omit<ServiceDetail, "work">[] = [
   {
     slug: "brand",
+    seo: {
+      title: "Brand identity and logo design in Lagos",
+      description:
+        "Brand identity design in Lagos: strategy, logo, guidelines, packaging and branding for vehicles, outlets and events. An identity people trust on sight.",
+    },
     title: "Brand",
     promise: "An identity people trust on sight, and that holds up everywhere it goes.",
     deliverables: [
@@ -61,6 +66,11 @@ const BASE_SERVICES: Omit<ServiceDetail, "work">[] = [
   },
   {
     slug: "digital",
+    seo: {
+      title: "Website and app development in Lagos",
+      description:
+        "Website and app development in Lagos: UI/UX, business and e-commerce sites, web apps, Android and iOS apps, Paystack and Flutterwave payments, and support.",
+    },
     title: "Digital",
     promise: "Websites and apps that are clear on day one and easy to run on day one hundred.",
     deliverables: [
@@ -99,6 +109,11 @@ const BASE_SERVICES: Omit<ServiceDetail, "work">[] = [
   },
   {
     slug: "ai",
+    seo: {
+      title: "AI assistants and automation for business",
+      description:
+        "AI for your business: assistants for your website or app, workflow automation, search over your own documents, and AI video, with people checking the work.",
+    },
     title: "AI",
     promise: "AI that does real work in your business, with people checking what it does.",
     deliverables: [
@@ -131,6 +146,11 @@ const BASE_SERVICES: Omit<ServiceDetail, "work">[] = [
   },
   {
     slug: "growth",
+    seo: {
+      title: "Digital marketing and social media in Lagos",
+      description:
+        "Digital marketing in Lagos: strategy, social media management, paid ads on Meta, Google and YouTube, and video, photography and animation.",
+    },
     title: "Growth",
     promise: "Campaigns, content and video that keep you in the conversation after launch.",
     deliverables: [
@@ -165,6 +185,11 @@ const BASE_SERVICES: Omit<ServiceDetail, "work">[] = [
   },
   {
     slug: "make",
+    seo: {
+      title: "Print, merchandise and uniforms in Lagos",
+      description:
+        "Print and merch in Lagos with Beazify: branded apparel, uniforms, team kits, corporate gifts, large-format print, books, signage and event branding.",
+    },
     title: "Make, with Beazify",
     promise: "Print, merch, uniforms and signage, made by the team that designed them.",
     deliverables: [
@@ -199,7 +224,10 @@ const BASE_SERVICES: Omit<ServiceDetail, "work">[] = [
 ];
 
 /** Questions people ask before they get in touch. Shown on the home and services pages. */
-export const SERVICES: Omit<ServiceDetail, "work">[] = BASE_SERVICES.map((x) => ({ ...x, ...SERVICE_GUIDE[x.slug] }));
+export const SERVICES: Omit<ServiceDetail, "work">[] = BASE_SERVICES.map((x) => ({
+  ...x,
+  ...SERVICE_GUIDE[x.slug],
+}));
 
 export const GENERAL_FAQS: Faq[] = [
   faq(

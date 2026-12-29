@@ -6,11 +6,18 @@ import "@/styles/globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Beazyn: brand and technology studio, Lagos",
+    default: "Beazyn: Branding, Web & App Design Agency in Lagos",
     template: "%s · Beazyn",
   },
   description: site.description,
   applicationName: site.name,
+  // Search Console / Bing Webmaster ownership: set these in the host's environment.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
   openGraph: {
     type: "website",
     siteName: site.name,

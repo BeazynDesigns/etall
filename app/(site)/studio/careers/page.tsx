@@ -7,8 +7,9 @@ import { getSettings } from "@/lib/content/settings";
 import { breadcrumbs, JsonLd, SITE_URL } from "@/lib/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Careers",
-  description: "Open roles at Beazyn, a brand and technology studio in Lagos.",
+  title: "Careers at a Lagos design and tech studio",
+  description:
+    "Careers at Beazyn, a brand and technology studio in Lagos that hires for craft and curiosity. See open roles, or send us your portfolio.",
   alternates: { canonical: "/studio/careers" },
 };
 

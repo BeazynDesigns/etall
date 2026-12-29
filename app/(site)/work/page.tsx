@@ -11,7 +11,7 @@ import { breadcrumbs, JsonLd } from "@/lib/seo/JsonLd";
 import { START_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "Our work: branding, web and app projects",
   description:
     "Case studies in brand, web, apps, AI, campaigns and merchandise from Beazyn, a brand and technology studio in Lagos.",
   alternates: { canonical: "/work" },

@@ -57,7 +57,7 @@ export function BrandSpark({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3"
   };
 
   const shareUrl = result?.id
-    ? `${typeof window !== "undefined" ? window.location.origin : "https://beazyn.com"}/spark/${result.id}`
+    ? `${typeof window !== "undefined" ? window.location.origin : "https://www.beazyn.com"}/spark/${result.id}`
     : null;
   const share = async () => {
     if (!shareUrl) return;

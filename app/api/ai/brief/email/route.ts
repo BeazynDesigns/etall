@@ -26,8 +26,8 @@ export async function POST(req: Request) {
   const r = await sendEmail({
     to: email,
     subject: `Your project brief${brief.company ? ` for ${brief.company}` : ""} · Beazyn`,
-    text: `Here's the brief you made with Signal.\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nReply to this email or book a call at https://beazyn.com/start to take it further.\n\nBeazyn · Lagos`,
-    html: `<div style="font-family:system-ui,sans-serif;color:#0b0b0c;max-width:560px"><h1 style="font-weight:500">Your project brief</h1><table cellpadding="8" style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr style="border-top:1px solid #e5e2da"><td style="color:#67645d;width:40%;vertical-align:top">${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table><p>Reply to this email or <a href="https://beazyn.com/start">book a call</a> to take it further.</p><p style="color:#67645d">Beazyn · Lagos</p></div>`,
+    text: `Here's the brief you made with Signal.\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nReply to this email or book a call at https://www.beazyn.com/start to take it further.\n\nBeazyn · Lagos`,
+    html: `<div style="font-family:system-ui,sans-serif;color:#0b0b0c;max-width:560px"><h1 style="font-weight:500">Your project brief</h1><table cellpadding="8" style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr style="border-top:1px solid #e5e2da"><td style="color:#67645d;width:40%;vertical-align:top">${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table><p>Reply to this email or <a href="https://www.beazyn.com/start">book a call</a> to take it further.</p><p style="color:#67645d">Beazyn · Lagos</p></div>`,
   });
   if (!r.ok)
     return Response.json(

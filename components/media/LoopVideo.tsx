@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Muted, looping clip (work cards, case study blocks). Plays when 60% in view,
+ * Muted, looping clip (work cards, case study blocks). Plays when 35% in view,
  * pauses off-screen (brief §8), never autoplays under reduced motion or Save-Data.
  * Source: Mux static MP4 rendition (enable "MP4 support" on the Mux asset), or a local
  * MP4 in /public (`src`). Nothing downloads until the clip first comes into view; then a slot
@@ -35,6 +35,8 @@ export function LoopVideo({
     if (!v) return;
     const next = !muted;
     v.muted = next;
+    if (next) delete v.dataset.sound;
+    else v.dataset.sound = "on";
     if (!next) {
       v.currentTime = 0;
       v.play().catch(() => {});
@@ -55,12 +57,15 @@ export function LoopVideo({
     };
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.intersectionRatio >= 0.6) {
+        if (e.intersectionRatio >= 0.35) {
           if (!v.getAttribute("src")) v.src = pick();
+          // React does not reliably set `muted` on a server-rendered <video>, and browsers only
+          // autoplay muted video: set it here, unless the visitor has turned the sound on.
+          if (!v.dataset.sound) v.muted = true;
           v.play().catch(() => {});
         } else v.pause();
       },
-      { threshold: [0, 0.6] },
+      { threshold: [0, 0.35] },
     );
     io.observe(v);
     return () => io.disconnect();

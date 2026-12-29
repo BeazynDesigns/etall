@@ -1,5 +1,6 @@
 import { getServices } from "@/lib/content";
 import { getSettings } from "@/lib/content/settings";
+import { SITE_URL } from "@/lib/seo/JsonLd";
 
 /** llms.txt (brief §11): a plain description so AI search tools describe Beazyn correctly. */
 export async function GET() {
@@ -13,13 +14,13 @@ Email: ${s.email}
 Location: ${[s.address.street, s.address.locality, s.address.region, s.address.country].join(", ")}
 
 ## Services
-${(services.length ? services.map((x) => `- [${x.title}](https://beazyn.com/services/${x.slug}): ${x.promise}`) : ["- Brand strategy & identity", "- Web, app & product", "- AI products & automation", "- Campaigns & growth", "- Print & merchandise (with Beazify)"]).join("\n")}
+${(services.length ? services.map((x) => `- [${x.title}](${SITE_URL}/services/${x.slug}): ${x.promise}`) : ["- Brand strategy & identity", "- Web, app & product", "- AI products & automation", "- Campaigns & growth", "- Print & merchandise (with Beazify)"]).join("\n")}
 
 ## Key pages
-- [Work](https://beazyn.com/work): case studies
-- [Make](https://beazyn.com/make): print and merchandise with Beazify
-- [Start a project](https://beazyn.com/start)
-- [Contact](https://beazyn.com/contact)
+- [Work](${SITE_URL}/work): case studies
+- [Make](${SITE_URL}/make): print and merchandise with Beazify
+- [Start a project](${SITE_URL}/start)
+- [Contact](${SITE_URL}/contact)
 
 ## Beazify
 ${s.beazify.oneLiner} ${s.beazify.url}

@@ -14,6 +14,7 @@ import { getCaseStudy, getCaseStudySlugs } from "@/lib/content";
 import { DISCIPLINE_LABEL, INDUSTRY_LABEL } from "@/lib/content/labels";
 import { beazifyLink, getSettings } from "@/lib/content/settings";
 import { breadcrumbs, JsonLd, SITE_URL } from "@/lib/seo/JsonLd";
+import { caseTitle, metaDescription } from "@/lib/seo/meta";
 import { START_HREF } from "@/lib/site";
 
 export async function generateStaticParams() {
@@ -29,8 +30,11 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   // Most bundled case studies have no snapshot or tldr: fall back to the first real paragraph.
   const firstText = c.solution.find((b) => b._type === "textBlock")?.body[0];
   return {
-    title: c.seo?.title ?? `${c.client}: ${c.title}`,
-    description: c.seo?.description ?? c.snapshot?.result ?? c.tldr ?? c.challenge[0] ?? firstText,
+    title: c.seo?.title ?? caseTitle(c.client, c.title, c.disciplines),
+    description: metaDescription(
+      c.seo?.description ?? c.snapshot?.result ?? c.tldr ?? c.challenge[0] ?? firstText,
+      `${c.title}: a Beazyn case study for ${c.client.replace(/\s*\([^)]*\)/g, "")}, from our Lagos studio.`,
+    ),
     alternates: { canonical: `/work/${slug}` },
     openGraph: { type: "article" },
   };
@@ -62,9 +66,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             name: c.title,
             url: `${SITE_URL}/work/${slug}`,
             dateCreated: c.year ? String(c.year) : undefined,
-            creator: { "@type": "Organization", name: "Beazyn", url: SITE_URL },
+            creator: { "@id": `${SITE_URL}/#org` },
             about: c.client,
             abstract: c.tldr ?? c.snapshot?.result,
+            image: c.media.image.src ? `${SITE_URL}${c.media.image.src.src}` : undefined,
+            keywords: c.disciplines.map((d) => DISCIPLINE_LABEL[d] ?? d).join(", "),
+            ...(c.clientWebsite ? { sameAs: c.clientWebsite } : {}),
           },
           breadcrumbs([
             { name: "Home", path: "/" },

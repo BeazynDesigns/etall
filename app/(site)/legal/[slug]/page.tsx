@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { formatDate } from "@/components/insights/ArticleCard";
 import { getLegal, LEGAL } from "@/lib/legal";
+import { metaDescription } from "@/lib/seo/meta";
 import { breadcrumbs, JsonLd } from "@/lib/seo/JsonLd";
 
 export function generateStaticParams() {
@@ -13,7 +14,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/legal/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const d = getLegal(slug);
-  return d ? { title: d.title, description: d.summary, alternates: { canonical: `/legal/${slug}` } } : {};
+  return d
+    ? {
+        title: d.title,
+        description: metaDescription(
+          d.summary,
+          `Read the ${d.title.toLowerCase()} for beazyn.com, from Beazyn Agencies Limited, Lagos.`,
+        ),
+        alternates: { canonical: `/legal/${slug}` },
+      }
+    : {};
 }
 
 export default async function LegalPage({ params }: PageProps<"/legal/[slug]">) {

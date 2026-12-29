@@ -17,6 +17,7 @@ import { getBeazifyProducts, getService } from "@/lib/content";
 import { getSettings } from "@/lib/content/settings";
 import { SERVICE_SLUGS } from "@/lib/sanity/constants";
 import { breadcrumbs, JsonLd, SITE_URL } from "@/lib/seo/JsonLd";
+import { metaDescription } from "@/lib/seo/meta";
 import { START_HREF } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -29,7 +30,10 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   if (!s) return {};
   return {
     title: s.seo?.title ?? s.title,
-    description: s.seo?.description ?? s.promise,
+    description: metaDescription(
+      s.seo?.description ?? s.promise,
+      `${s.title} from Beazyn, a brand and technology studio in Lagos.`,
+    ),
     alternates: { canonical: `/services/${slug}` },
   };
 }

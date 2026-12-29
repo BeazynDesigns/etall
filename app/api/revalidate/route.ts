@@ -9,7 +9,7 @@ type WebhookPayload = { _id?: string; _type?: string; slug?: string | null };
 
 /**
  * Sanity webhook → on-demand revalidation (brief §10.3).
- * Configure in Sanity: POST https://beazyn.com/api/revalidate,
+ * Configure in Sanity: POST https://www.beazyn.com/api/revalidate,
  * projection {_id, _type, "slug": slug.current}, secret = SANITY_REVALIDATE_SECRET.
  * After responding: re-index Signal's retrieval and draft missing TL;DRs (Phase 7).
  */

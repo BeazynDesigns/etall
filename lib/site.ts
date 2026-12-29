@@ -5,9 +5,10 @@
 export const site = {
   name: "Beazyn",
   legalName: "Beazyn Agencies Limited",
-  url: "https://beazyn.com",
+  // The canonical host: Vercel serves www and redirects the bare domain to it.
+  url: "https://www.beazyn.com",
   description:
-    "Beazyn is a brand and technology studio in Lagos. We design brands, build products and make them real, with print and merchandise through our sister company Beazify.",
+    "Beazyn is a brand and technology studio in Lagos. We design brands, build websites and apps, and make them real with print and merch through Beazify.",
   tagline:
     "Strategy, design, software and production under one roof. Your idea leaves as a brand people trust, a product people use, and things people keep.",
   email: "info@beazyn.com",

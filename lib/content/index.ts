@@ -374,7 +374,11 @@ export async function getService(slug: string): Promise<ServiceDetail | null> {
       answer: paragraphs(f.answer as Block[]),
     })),
     work: nonEmpty(s.work) ? s.work.map(card) : portfolioForService(s.slug as ServiceSlug),
-    seo: { title: s.seo?.title ?? undefined, description: s.seo?.description ?? undefined },
+    // Search titles fall back to the bundled ones (lib/content/services.ts) until set in Sanity.
+    seo: {
+      title: s.seo?.title ?? SERVICES.find((x) => x.slug === s.slug)?.seo?.title,
+      description: s.seo?.description ?? SERVICES.find((x) => x.slug === s.slug)?.seo?.description,
+    },
   };
 }
 

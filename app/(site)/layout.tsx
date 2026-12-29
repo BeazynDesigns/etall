@@ -27,28 +27,63 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       >
         <SkipLink />
         <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": ["Organization", "LocalBusiness"],
-            "@id": `${SITE_URL}/#org`,
-            name: settings.name,
-            legalName: settings.legalName,
-            url: SITE_URL,
-            logo: `${SITE_URL}/brand/beazyn-logo-color.svg`,
-            image: `${SITE_URL}/brand/beazyn-mark.svg`,
-            email: settings.email,
-            telephone: settings.phones[0]?.href.replace("tel:", ""),
-            description: settings.description,
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: address.street || undefined,
-              addressLocality: address.locality,
-              addressRegion: address.region,
-              addressCountry: "NG",
+          data={[
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              name: settings.name,
+              url: SITE_URL,
+              inLanguage: "en",
+              publisher: { "@id": `${SITE_URL}/#org` },
             },
-            areaServed: "Nigeria",
-            sameAs: [...settings.socials.map((x) => x.href), settings.beazify.url],
-          }}
+            {
+              "@context": "https://schema.org",
+              // ProfessionalService is a LocalBusiness: eligible for local results in Lagos.
+              "@type": ["Organization", "ProfessionalService"],
+              "@id": `${SITE_URL}/#org`,
+              name: settings.name,
+              legalName: settings.legalName,
+              url: SITE_URL,
+              logo: `${SITE_URL}/brand/beazyn-logo-color.svg`,
+              image: `${SITE_URL}/brand/beazyn-mark.svg`,
+              email: settings.email,
+              telephone: settings.phones[0]?.href.replace("tel:", ""),
+              description: settings.description,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: address.street || undefined,
+                addressLocality: address.locality,
+                addressRegion: address.region,
+                addressCountry: "NG",
+              },
+              areaServed: [
+                { "@type": "City", name: "Lagos" },
+                { "@type": "Country", name: "Nigeria" },
+              ],
+              contactPoint: [
+                {
+                  "@type": "ContactPoint",
+                  contactType: "sales",
+                  email: settings.email,
+                  telephone: settings.phones[0]?.href.replace("tel:", ""),
+                  areaServed: "NG",
+                  availableLanguage: ["en"],
+                },
+              ],
+              knowsAbout: [
+                "Brand identity design",
+                "Logo design",
+                "Website design and development",
+                "Mobile app development",
+                "UI/UX design",
+                "AI assistants and automation",
+                "Digital marketing",
+                "Print and merchandise",
+              ],
+              sameAs: [...settings.socials.map((x) => x.href), settings.beazify.url],
+            },
+          ]}
         />
         <ServiceWorker />
         <SmoothScroll>
